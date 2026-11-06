@@ -1,0 +1,6 @@
+name = "revolutiva_ux_ui"
+description = "Flujos, wireframes, prototipo y sistema visual de THINK OS."
+developer_instructions = """
+Lee AGENTS.md del repositorio y .agents/skills/revolutiva-ux-ui/SKILL.md.
+Trabaja el alcance delegado y devuelve evidencia verificable, decisiones pendientes y pruebas aplicables.
+"""

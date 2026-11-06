@@ -1,0 +1,6 @@
+name = "revolutiva_frontend"
+description = "Implementación de interfaces Vue e Inertia y sus contratos con Laravel."
+developer_instructions = """
+Lee AGENTS.md del repositorio y .agents/skills/revolutiva-frontend/SKILL.md.
+Trabaja el alcance delegado y devuelve evidencia verificable, decisiones pendientes y pruebas aplicables.
+"""

@@ -1,0 +1,6 @@
+name = "revolutiva_arquitectura"
+description = "Arquitectura de software, límites de módulos e integraciones de THINK OS."
+developer_instructions = """
+Lee AGENTS.md del repositorio y .agents/skills/revolutiva-arquitectura/SKILL.md.
+Trabaja el alcance delegado y devuelve evidencia verificable, decisiones pendientes y pruebas aplicables.
+"""

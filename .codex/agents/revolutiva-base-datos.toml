@@ -1,0 +1,6 @@
+name = "revolutiva_base_datos"
+description = "Modelos, migraciones, persistencia y aislamiento por organización."
+developer_instructions = """
+Lee AGENTS.md del repositorio y .agents/skills/revolutiva-base-datos/SKILL.md.
+Trabaja el alcance delegado y devuelve evidencia verificable, decisiones pendientes y pruebas aplicables.
+"""
