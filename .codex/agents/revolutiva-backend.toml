@@ -1,6 +1,0 @@
-name = "revolutiva_backend"
-description = "Acciones de negocio, HTTP, permisos e integraciones en Laravel."
-developer_instructions = """
-Lee AGENTS.md del repositorio y .agents/skills/revolutiva-backend/SKILL.md.
-Trabaja el alcance delegado y devuelve evidencia verificable, decisiones pendientes y pruebas aplicables.
-"""
