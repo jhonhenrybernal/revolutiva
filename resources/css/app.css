@@ -170,3 +170,123 @@
         @apply bg-background text-foreground;
     }
 }
+
+/*
+  ============================================================
+  Revolutiva THiNK LAB: tokens del manual de marca (landing)
+  ============================================================
+  Colores, tipografía y animaciones de la landing. Todo lleva el prefijo
+  `rv-` para no mezclarse con el tema de la plataforma (THiNK OS).
+  Uso: `bg-rv-azul`, `text-rv-fucsia`, `font-rv`, `animate-rv-float`...
+  Las animaciones se aplican con `motion-safe:` para respetar
+  "reducir movimiento" en el equipo de cada persona.
+*/
+@font-face {
+    font-family: 'Darker Grotesque';
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/darker-grotesque/DarkerGrotesque-Medium.woff2')
+        format('woff2');
+}
+@font-face {
+    font-family: 'Darker Grotesque';
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/darker-grotesque/DarkerGrotesque-SemiBold.woff2')
+        format('woff2');
+}
+@font-face {
+    font-family: 'Darker Grotesque';
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/darker-grotesque/DarkerGrotesque-Bold.woff2')
+        format('woff2');
+}
+@font-face {
+    font-family: 'Darker Grotesque';
+    font-weight: 800;
+    font-display: swap;
+    src: url('../fonts/darker-grotesque/DarkerGrotesque-ExtraBold.woff2')
+        format('woff2');
+}
+@font-face {
+    font-family: 'Darker Grotesque';
+    font-weight: 900;
+    font-display: swap;
+    src: url('../fonts/darker-grotesque/DarkerGrotesque-Black.woff2')
+        format('woff2');
+}
+
+@theme {
+    --color-rv-azul: #030b36;
+    --color-rv-beige: #fffaf0;
+    --color-rv-fucsia: #db0096;
+    --color-rv-fucsia-hover: #b8007e;
+    /* Amarillo: nunca como color de texto sobre beige (no cumple contraste). */
+    --color-rv-amarillo: #ffca00;
+    --color-rv-whatsapp: #25d366;
+
+    --font-rv: 'Darker Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+    --animate-rv-rise: rv-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    --animate-rv-paint: rv-paint 0.7s 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+    --animate-rv-float: rv-float 6s ease-in-out infinite;
+    --animate-rv-nudge: rv-nudge 2.4s ease-in-out infinite;
+    --animate-rv-pulse: rv-pulse 2.2s ease-in-out infinite;
+    --animate-rv-fill: rv-fill var(--rv-duration, 6s) linear both;
+    /* Patrones: se desplazan una baldosa completa (--rv-tile) para que el bucle no se note. */
+    --animate-rv-pan-x: rv-pan-x var(--rv-duration, 26s) linear infinite;
+    --animate-rv-pan-y: rv-pan-y var(--rv-duration, 30s) linear infinite;
+    /* Logos: recorre una de las tres copias de la lista (ver ClientLogos.vue). */
+    --animate-rv-marquee: rv-marquee var(--rv-duration, 40s) linear infinite;
+
+    @keyframes rv-rise {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+    }
+    @keyframes rv-paint {
+        from {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes rv-float {
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+    @keyframes rv-nudge {
+        50% {
+            transform: translateX(4px);
+        }
+    }
+    @keyframes rv-pulse {
+        50% {
+            box-shadow: 0 0 0 16px rgb(37 211 102 / 0.08);
+        }
+    }
+    @keyframes rv-fill {
+        from {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes rv-pan-x {
+        to {
+            background-position-x: calc(-1 * var(--rv-tile));
+        }
+    }
+    @keyframes rv-pan-y {
+        to {
+            background-position-y: calc(-1 * var(--rv-tile));
+        }
+    }
+    @keyframes rv-marquee {
+        from {
+            transform: translateX(calc(-100% / 3 + var(--rv-offset, 0px)));
+        }
+        to {
+            transform: translateX(calc(-200% / 3 + var(--rv-offset, 0px)));
+        }
+    }
+}

@@ -1,11 +1,17 @@
 <?php
 
+use App\Http\Controllers\ContactLeadController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Teams\TeamInvitationController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
+
+// Formulario "Hablemos" de la landing (máximo 5 envíos por minuto por visitante).
+Route::post('contacto', [ContactLeadController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact-leads.store');
 
 Route::prefix('{current_team}')
     ->middleware(['auth', 'verified', EnsureTeamMembership::class])

@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'revolutiva' => [
+        // Buzón que recibe los datos del formulario "Hablemos" de la landing.
+        'leads_email' => env('CONTACT_LEADS_EMAIL', 'revolutivath@gmail.com'),
+    ],
+
 ];
