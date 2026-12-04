@@ -91,7 +91,7 @@ export const clientLogos: ClientLogo[] = [
         name: 'iOffi',
         src: '/images/clientes/ioffi.svg',
         height: 46,
-        url: 'https://www.instagram.com/ioffi.finanzas/',
+        url: 'https://ioffi.co/',
         tier: 'instagram',
     },
     {
