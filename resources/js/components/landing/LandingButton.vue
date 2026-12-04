@@ -19,6 +19,9 @@ const buttonVariants = cva(
                 soft: 'bg-rv-azul/7 text-rv-azul hover:bg-rv-azul/13',
                 // Sobre fondos azules: amarillo de marca con texto azul.
                 accent: 'bg-rv-amarillo text-rv-azul hover:-translate-y-0.5 hover:brightness-105',
+                // Enlaces a WhatsApp sobre fondos azules.
+                whatsapp:
+                    'bg-rv-whatsapp text-rv-azul hover:-translate-y-0.5 hover:brightness-105',
             },
             size: {
                 md: 'px-5 py-2 text-xl',

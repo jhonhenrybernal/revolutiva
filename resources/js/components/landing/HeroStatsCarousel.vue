@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useIntervalFn, usePreferredReducedMotion } from '@vueuse/core';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import StatVisual from '@/components/landing/StatVisual.vue';
 import type { HeroStat } from '@/types';
 
@@ -27,11 +27,14 @@ const underline = {
     fucsia: 'decoration-rv-fucsia',
 };
 
+// Arranca al montar (no antes): así el HTML del servidor y el del navegador coinciden.
 const { pause, resume, isActive } = useIntervalFn(
     () => (current.value = (current.value + 1) % props.stats.length),
     () => props.interval,
-    { immediate: autoplay.value },
+    { immediate: false },
 );
+
+onMounted(play);
 
 function play() {
     if (autoplay.value) {

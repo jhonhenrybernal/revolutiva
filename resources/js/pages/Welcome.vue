@@ -1,15 +1,25 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { CheckCircle2, LockKeyhole } from '@lucide/vue';
 import { ref } from 'vue';
 import ClientLogos from '@/components/landing/ClientLogos.vue';
 import ContactDialog from '@/components/landing/ContactDialog.vue';
+import FaqSection from '@/components/landing/FaqSection.vue';
 import HeroSection from '@/components/landing/HeroSection.vue';
+import LandingFooter from '@/components/landing/LandingFooter.vue';
 import LandingHeader from '@/components/landing/LandingHeader.vue';
 import LaunchDialog from '@/components/landing/LaunchDialog.vue';
+import MethodologySection from '@/components/landing/MethodologySection.vue';
 import ServicesSection from '@/components/landing/ServicesSection.vue';
 import WhatsAppPrompt from '@/components/landing/WhatsAppPrompt.vue';
-import { clientLogos, services } from '@/data/landing';
+import {
+    clientLogos,
+    faqs,
+    faqWhatsappUrl,
+    methodDimensions,
+    methodFinding,
+    methodReasons,
+    services,
+} from '@/data/landing';
 
 /*
  * Landing de Revolutiva THiNK LAB.
@@ -19,13 +29,6 @@ import { clientLogos, services } from '@/data/landing';
  */
 const contactOpen = ref(false);
 const launchOpen = ref(false);
-
-// --- Secciones anteriores: se reemplazarán una por una en las siguientes entregas ---
-const process = [
-    'Mapeamos la operacion y priorizamos los puntos de mayor impacto.',
-    'Disenamos prototipos rapidos para validar experiencia, datos y flujo.',
-    'Construimos, medimos y mejoramos con entregas cortas y trazables.',
-];
 </script>
 
 <template>
@@ -46,93 +49,24 @@ const process = [
         <!-- ===================== SECCIÓN 2: SERVICIOS ===================== -->
         <ServicesSection :services="services" @launch="launchOpen = true" />
 
-        <!-- Secciones anteriores: se reemplazarán una por una en las siguientes entregas -->
-        <section id="process" class="bg-white">
-            <div
-                class="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]"
-            >
-                <div>
-                    <p
-                        class="text-sm font-bold tracking-[0.18em] text-[#25775a] uppercase"
-                    >
-                        Proceso
-                    </p>
-                    <h2 class="mt-3 text-4xl leading-tight font-semibold">
-                        De problema visible a sistema funcionando.
-                    </h2>
-                </div>
-                <div class="space-y-4">
-                    <div
-                        v-for="(step, index) in process"
-                        :key="step"
-                        class="flex gap-5 rounded-md border border-[#e8e0d6] bg-[#fbfaf7] p-5"
-                    >
-                        <span
-                            class="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-[#17372f] text-sm font-bold text-white"
-                        >
-                            {{ index + 1 }}
-                        </span>
-                        <p class="self-center leading-7 text-[#42534d]">
-                            {{ step }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- ===================== SECCIÓN 3: METODOLOGÍA THiNK ===================== -->
+        <MethodologySection
+            :dimensions="methodDimensions"
+            :reasons="methodReasons"
+            :finding="methodFinding"
+            @contact="contactOpen = true"
+        />
 
-        <section id="results" class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-            <div class="rounded-md bg-[#17372f] p-7 text-white sm:p-10 lg:p-12">
-                <div
-                    class="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center"
-                >
-                    <div>
-                        <p
-                            class="text-sm font-bold tracking-[0.18em] text-[#8ae4b8] uppercase"
-                        >
-                            Resultados
-                        </p>
-                        <h2 class="mt-3 text-4xl leading-tight font-semibold">
-                            Menos friccion, mas trazabilidad y mejores
-                            decisiones.
-                        </h2>
-                        <p class="mt-5 max-w-2xl leading-8 text-white/72">
-                            Construimos con una mirada integral: experiencia de
-                            usuario, arquitectura, seguridad y medicion continua
-                            para que cada entrega tenga impacto real.
-                        </p>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-3">
-                            <CheckCircle2
-                                class="mt-1 h-5 w-5 shrink-0 text-[#8ae4b8]"
-                            />
-                            <p class="text-white/78">
-                                Aplicaciones web listas para crecer con tu
-                                negocio.
-                            </p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <CheckCircle2
-                                class="mt-1 h-5 w-5 shrink-0 text-[#8ae4b8]"
-                            />
-                            <p class="text-white/78">
-                                Integraciones entre herramientas, APIs y bases
-                                de datos.
-                            </p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <LockKeyhole
-                                class="mt-1 h-5 w-5 shrink-0 text-[#8ae4b8]"
-                            />
-                            <p class="text-white/78">
-                                Buenas practicas de seguridad desde el diseno.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- ===================== SECCIÓN 4: PREGUNTAS FRECUENTES ===================== -->
+        <FaqSection
+            :faqs="faqs"
+            :whatsapp-url="faqWhatsappUrl"
+            @launch="launchOpen = true"
+        />
     </main>
+
+    <!-- ===================== SECCIÓN 5: FOOTER ===================== -->
+    <LandingFooter />
 
     <!-- Diálogos de contacto: disponibles desde cualquier sección -->
     <ContactDialog v-model:open="contactOpen" />

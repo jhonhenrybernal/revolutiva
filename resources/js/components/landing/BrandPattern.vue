@@ -6,7 +6,9 @@ import type { BrandPatternName } from '@/types';
  * Patrón del manual de marca que se repite y se desplaza en bucle.
  *
  * - `ir` (R de Revolutiva): llena el contenedor; posiciónalo con clases (p. ej. `absolute inset-0`).
- * - `humans` / `humans-heads` (patrón 01): franja horizontal; su alto se calcula solo.
+ * - `humans` (fondo beige) / `humans-dark` (fondo azul): patrón 01 completo, cabeza + hombros.
+ * - `humans-heads` (fondo azul): patrón 01 recortado, solo cabeza y primer triángulo.
+ *   Los tres son franjas horizontales; su alto se calcula solo.
  *
  * Cada archivo es una baldosa que encaja consigo misma, por eso el desplazamiento
  * de una baldosa completa (--rv-tile) no deja cortes visibles.
@@ -30,6 +32,13 @@ const patterns = {
     },
     humans: {
         src: '/images/patrones/humanos-beige.png',
+        width: 1310,
+        height: 398,
+        axis: 'x',
+        duration: '26s',
+    },
+    'humans-dark': {
+        src: '/images/patrones/humanos-azul.png',
         width: 1310,
         height: 398,
         axis: 'x',

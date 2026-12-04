@@ -1,8 +1,25 @@
+<script setup lang="ts">
+/*
+ * Etiqueta corta sobre los títulos de cada sección.
+ * La doble flecha sale de los rombos del patrón de marca (fucsia + amarillo).
+ * `tone="dark"` para secciones de fondo azul.
+ */
+withDefaults(
+    defineProps<{
+        tone?: 'light' | 'dark';
+    }>(),
+    { tone: 'light' },
+);
+</script>
+
 <template>
-    <!-- Etiqueta corta sobre los títulos de cada sección.
-         La doble flecha sale de los rombos del patrón de marca (fucsia + amarillo). -->
     <p
-        class="border-rv-azul/15 bg-rv-beige inline-flex items-center gap-2.5 rounded-full border py-1 pr-4 pl-3 text-lg font-bold sm:text-xl"
+        class="inline-flex items-center gap-2.5 rounded-full border py-1 pr-4 pl-3 text-lg font-bold sm:text-xl"
+        :class="
+            tone === 'dark'
+                ? 'border-rv-beige/25 text-rv-beige'
+                : 'border-rv-azul/15 bg-rv-beige'
+        "
     >
         <svg
             class="motion-safe:animate-rv-nudge h-[18px] w-[30px] shrink-0"
