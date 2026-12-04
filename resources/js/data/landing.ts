@@ -6,7 +6,13 @@
  * - Cada cifra lleva su fuente verificable. No inventar métricas.
  * - Un logo de cliente solo se publica con autorización escrita de la empresa.
  */
-import type { ClientLogo, HeroStat, LandingNavItem } from '@/types';
+import { BrainCircuit, Handshake, Sparkles } from '@lucide/vue';
+import type {
+    ClientLogo,
+    HeroStat,
+    LandingNavItem,
+    ServiceCard,
+} from '@/types';
 
 // Los anclajes se completan a medida que se construye cada sección.
 export const navItems: LandingNavItem[] = [
@@ -119,7 +125,12 @@ export const whatsapp = {
     message: 'Hola Revolutiva, quiero hablar sobre una contratación.',
 };
 
-export const whatsappUrl = `https://wa.me/${whatsapp.phone}?text=${encodeURIComponent(whatsapp.message)}`;
+/** Enlace a WhatsApp con un mensaje listo para enviar. */
+export function whatsappLink(message: string): string {
+    return `https://wa.me/${whatsapp.phone}?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappUrl = whatsappLink(whatsapp.message);
 
 /** Canales oficiales de contacto (footer y sección de contacto). */
 export const contactChannels = {
@@ -127,3 +138,44 @@ export const contactChannels = {
     phone: '350 504 5195',
     linkedin: 'https://www.linkedin.com/company/revolutivath/',
 };
+
+/** Sección Servicios: cada tarjeta parte del problema de la empresa. */
+export const services: ServiceCard[] = [
+    {
+        title: 'Consultoría de Talento',
+        icon: Handshake,
+        pain: 'Necesitas contratar y no tienes un equipo de talento humano, o el que tienes no da abasto.',
+        description:
+            'Asumimos tus procesos de selección de principio a fin, incluso cuando tu empresa crece y necesitas contratar a varias personas al tiempo.',
+        cta: 'Hablemos por WhatsApp',
+        action: {
+            kind: 'link',
+            href: whatsappLink(
+                'Hola Revolutiva, quiero información sobre la consultoría de talento.',
+            ),
+            external: true,
+        },
+        tone: 'light',
+    },
+    {
+        title: 'Metodología THiNK',
+        icon: BrainCircuit,
+        pain: 'Contratas personas con las habilidades del cargo y se van a los pocos meses.',
+        description:
+            'Evaluamos el ajuste técnico y el cultural: que la persona sepa hacer el trabajo y comparta la visión y las metas de tu empresa.',
+        cta: 'Conoce el método',
+        action: { kind: 'link', href: '#metodologia' },
+        tone: 'light',
+    },
+    {
+        title: 'THiNK OS',
+        badge: 'Próximo lanzamiento',
+        icon: Sparkles,
+        pain: 'Tu equipo pierde días revisando hojas de vida una por una.',
+        description:
+            'Agentes de IA revisan todas las hojas de vida y priorizan con explicación. Ningún candidato se descarta sin que una persona lo revise.',
+        cta: 'Avísame del lanzamiento',
+        action: { kind: 'launch' },
+        tone: 'dark',
+    },
+];

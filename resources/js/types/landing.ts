@@ -1,3 +1,5 @@
+import type { Component } from 'vue';
+
 export type LandingNavItem = {
     label: string;
     href: string;
@@ -29,3 +31,24 @@ export type ClientLogo = {
 
 /** Patrones del manual de marca (archivos en public/images/patrones). */
 export type BrandPatternName = 'ir' | 'humans' | 'humans-heads';
+
+/** Qué pasa al hacer clic en el botón de una tarjeta de servicio. */
+export type ServiceAction =
+    | { kind: 'link'; href: string; external?: boolean }
+    /** Abre el formulario "Avísame del lanzamiento" de THiNK OS. */
+    | { kind: 'launch' };
+
+/** Tarjeta de la sección Servicios: parte del problema del cliente y lleva a la acción. */
+export type ServiceCard = {
+    title: string;
+    /** Etiqueta opcional junto al ícono ("Próximo lanzamiento"). */
+    badge?: string;
+    icon: Component;
+    /** Problema con el que se identifica la empresa ("Si te pasa esto"). */
+    pain: string;
+    description: string;
+    cta: string;
+    action: ServiceAction;
+    /** `light`: tarjeta blanca con detalles fucsia. `dark`: azul con detalles amarillos. */
+    tone: 'light' | 'dark';
+};

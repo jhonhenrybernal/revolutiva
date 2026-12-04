@@ -1,19 +1,15 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import {
-    Bot,
-    CheckCircle2,
-    DatabaseZap,
-    Layers3,
-    LockKeyhole,
-} from '@lucide/vue';
+import { CheckCircle2, LockKeyhole } from '@lucide/vue';
 import { ref } from 'vue';
 import ClientLogos from '@/components/landing/ClientLogos.vue';
 import ContactDialog from '@/components/landing/ContactDialog.vue';
 import HeroSection from '@/components/landing/HeroSection.vue';
 import LandingHeader from '@/components/landing/LandingHeader.vue';
+import LaunchDialog from '@/components/landing/LaunchDialog.vue';
+import ServicesSection from '@/components/landing/ServicesSection.vue';
 import WhatsAppPrompt from '@/components/landing/WhatsAppPrompt.vue';
-import { clientLogos } from '@/data/landing';
+import { clientLogos, services } from '@/data/landing';
 
 /*
  * Landing de Revolutiva THiNK LAB.
@@ -22,29 +18,9 @@ import { clientLogos } from '@/data/landing';
  * Colores, tipografía y animaciones de marca: resources/css/app.css (prefijo `rv-`).
  */
 const contactOpen = ref(false);
+const launchOpen = ref(false);
 
 // --- Secciones anteriores: se reemplazarán una por una en las siguientes entregas ---
-const capabilities = [
-    {
-        icon: Bot,
-        title: 'Automatizacion inteligente',
-        description:
-            'Flujos que reducen tareas manuales y conectan areas comerciales, operativas y administrativas.',
-    },
-    {
-        icon: DatabaseZap,
-        title: 'Datos accionables',
-        description:
-            'Dashboards, integraciones y modelos que convierten informacion dispersa en decisiones claras.',
-    },
-    {
-        icon: Layers3,
-        title: 'Software a la medida',
-        description:
-            'Aplicaciones web modernas, escalables y alineadas con la forma real de trabajar de tu equipo.',
-    },
-];
-
 const process = [
     'Mapeamos la operacion y priorizamos los puntos de mayor impacto.',
     'Disenamos prototipos rapidos para validar experiencia, datos y flujo.',
@@ -67,41 +43,10 @@ const process = [
         <ClientLogos :logos="clientLogos" />
         <!-- =================== FIN SECCIÓN 1 =================== -->
 
-        <!-- Secciones anteriores: se reemplazarán una por una en las siguientes entregas -->
-        <section id="solutions" class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-            <div class="max-w-3xl">
-                <p
-                    class="text-sm font-bold tracking-[0.18em] text-[#25775a] uppercase"
-                >
-                    Soluciones
-                </p>
-                <h2
-                    class="mt-3 text-4xl leading-tight font-semibold text-[#16201d]"
-                >
-                    Tecnologia hecha para la operacion, no para el cajon de
-                    ideas.
-                </h2>
-            </div>
-            <div class="mt-10 grid gap-5 md:grid-cols-3">
-                <article
-                    v-for="capability in capabilities"
-                    :key="capability.title"
-                    class="rounded-md border border-[#dfd7cb] bg-white p-6 shadow-sm"
-                >
-                    <component
-                        :is="capability.icon"
-                        class="h-8 w-8 text-[#25775a]"
-                    />
-                    <h3 class="mt-7 text-xl font-semibold">
-                        {{ capability.title }}
-                    </h3>
-                    <p class="mt-3 text-sm leading-7 text-[#53635e]">
-                        {{ capability.description }}
-                    </p>
-                </article>
-            </div>
-        </section>
+        <!-- ===================== SECCIÓN 2: SERVICIOS ===================== -->
+        <ServicesSection :services="services" @launch="launchOpen = true" />
 
+        <!-- Secciones anteriores: se reemplazarán una por una en las siguientes entregas -->
         <section id="process" class="bg-white">
             <div
                 class="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]"
@@ -191,5 +136,6 @@ const process = [
 
     <!-- Diálogos de contacto: disponibles desde cualquier sección -->
     <ContactDialog v-model:open="contactOpen" />
-    <WhatsAppPrompt :blocked="contactOpen" />
+    <LaunchDialog v-model:open="launchOpen" />
+    <WhatsAppPrompt :blocked="contactOpen || launchOpen" />
 </template>
