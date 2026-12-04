@@ -290,3 +290,11 @@
         }
     }
 }
+
+/* Los enlaces del menú (#servicios, #metodologia...) bajan con desplazamiento suave,
+   salvo si la persona pidió "reducir movimiento". */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

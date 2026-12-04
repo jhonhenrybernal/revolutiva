@@ -48,6 +48,8 @@ export type ServiceFeatures = {
 
 /** Tarjeta de la sección Servicios: parte del problema del cliente y lleva a la acción. */
 export type ServiceCard = {
+    /** Ancla opcional de la tarjeta (p. ej. "think-os" para el botón del hero). */
+    id?: string;
     title: string;
     /** Etiqueta opcional junto al ícono ("Próximo lanzamiento"). */
     badge?: string;

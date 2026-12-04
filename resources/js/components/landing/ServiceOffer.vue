@@ -47,7 +47,8 @@ const tone = computed(() => tones[props.service.tone]);
 
 <template>
     <article
-        class="flex flex-col rounded-3xl p-6 transition duration-300 motion-safe:hover:-translate-y-1 sm:p-8"
+        :id="service.id"
+        class="flex scroll-mt-6 flex-col rounded-3xl p-6 transition duration-300 motion-safe:hover:-translate-y-1 sm:p-8"
         :class="tone.card"
     >
         <div class="flex items-center justify-between gap-3">

@@ -23,8 +23,7 @@ import type {
 export const navItems: LandingNavItem[] = [
     { label: 'Servicios', href: '#servicios' },
     { label: 'Metodología THiNK', href: '#metodologia' },
-    { label: 'THiNK OS', href: '#think-os' },
-    { label: 'Candidatos', href: '#candidatos' },
+    { label: 'Preguntas frecuentes', href: '#preguntas' },
 ];
 
 export const heroStats: HeroStat[] = [
@@ -175,6 +174,7 @@ export const services: ServiceCard[] = [
         tone: 'light',
     },
     {
+        id: 'think-os',
         title: 'THiNK OS',
         badge: 'Próximo lanzamiento',
         icon: Sparkles,
