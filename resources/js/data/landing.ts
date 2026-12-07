@@ -22,7 +22,7 @@ import type {
 // Los anclajes se completan a medida que se construye cada sección.
 export const navItems: LandingNavItem[] = [
     { label: 'Servicios', href: '#servicios' },
-    { label: 'Metodología THiNK', href: '#metodologia' },
+    { label: 'Metodología THiNK®', href: '#metodologia' },
     { label: 'Preguntas frecuentes', href: '#preguntas' },
 ];
 

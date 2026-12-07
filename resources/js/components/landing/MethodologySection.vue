@@ -35,7 +35,9 @@ defineEmits<{
         />
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-8">
-            <SectionBadge tone="dark"> Metodología THiNK </SectionBadge>
+            <SectionBadge tone="dark">
+                <span>Metodología THiNK<sup class="text-[0.6em]">®</sup></span>
+            </SectionBadge>
             <h2
                 id="metodologia-titulo"
                 class="mt-5 max-w-[15ch] text-[46px] leading-[0.9] font-black sm:text-6xl lg:text-[68px]"
@@ -48,7 +50,8 @@ defineEmits<{
             <p
                 class="text-rv-beige/88 mt-5 max-w-[56ch] text-[22px] leading-tight font-medium sm:text-[25px]"
             >
-                THiNK es nuestro método para atraer y seleccionar talento. Une
+                THiNK<sup class="text-[0.6em]">®</sup> es nuestro método para
+                atraer y seleccionar talento. Une
                 <strong class="text-rv-beige font-extrabold"
                     >cinco dimensiones</strong
                 >

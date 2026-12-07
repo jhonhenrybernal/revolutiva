@@ -51,10 +51,9 @@ const accentBorder = {
 
             <div class="grid gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                 <details
-                    v-for="(faq, index) in faqs"
+                    v-for="faq in faqs"
                     :key="faq.question"
                     name="preguntas-frecuentes"
-                    :open="index === 0"
                     class="group rounded-[18px] bg-white shadow-[0_10px_28px_-18px_rgb(3_11_54/0.35)]"
                 >
                     <summary

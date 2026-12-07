@@ -20,7 +20,7 @@ const linkClass =
         <BrandPattern pattern="humans-dark" :tile-width="360" />
 
         <div
-            class="mx-auto grid max-w-7xl gap-10 px-4 pt-10 pb-8 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_0.9fr]"
+            class="mx-auto grid max-w-7xl gap-10 px-4 pt-10 pb-8 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr]"
         >
             <div>
                 <a href="#" aria-label="Revolutiva THiNK LAB, ir al inicio">
@@ -95,18 +95,7 @@ const linkClass =
                     </li>
                 </ul>
             </div>
-
-            <div>
-                <h2 class="text-rv-amarillo text-base font-extrabold">Legal</h2>
-                <ul class="mt-2.5 grid gap-1.5 text-[17px] font-semibold">
-                    <li>
-                        <!-- TODO: enlazar la política de tratamiento de datos cuando esté publicada -->
-                        <a href="#" :class="linkClass">
-                            Política de tratamiento de datos personales
-                        </a>
-                    </li>
-                </ul>
-            </div>
+            <!-- TODO: columna "Legal" con la política de tratamiento de datos cuando esté publicada -->
         </div>
 
         <div class="border-rv-beige/12 border-t">
