@@ -19,6 +19,22 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
 
+        $middleware->redirectUsersTo(function (Request $request): string {
+            $user = $request->user();
+
+            if ($user?->can('manage-platform')) {
+                return route('platform.organizations.index');
+            }
+
+            if ($user && $user->is_candidate && ! $user->currentTeam) {
+                return route('candidate.home');
+            }
+
+            $team = $user?->currentTeam ?? $user?->personalTeam();
+
+            return $team ? route('dashboard', ['current_team' => $team->slug]) : '/';
+        });
+
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
         $middleware->web(append: [
