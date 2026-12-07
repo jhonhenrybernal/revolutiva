@@ -12,9 +12,13 @@ class CreateTeam
     /**
      * Create a new team and add the user as owner.
      */
-    public function handle(User $user, string $name, bool $isPersonal = false): Team
-    {
-        return DB::transaction(function () use ($user, $name, $isPersonal) {
+    public function handle(
+        User $user,
+        string $name,
+        bool $isPersonal = false,
+        bool $switchToNewTeam = true,
+    ): Team {
+        return DB::transaction(function () use ($user, $name, $isPersonal, $switchToNewTeam) {
             $team = Team::create([
                 'name' => $name,
                 'is_personal' => $isPersonal,
@@ -25,7 +29,9 @@ class CreateTeam
                 'role' => TeamRole::Owner,
             ]);
 
-            $user->switchTeam($team);
+            if ($switchToNewTeam) {
+                $user->switchTeam($team);
+            }
 
             return $team;
         });

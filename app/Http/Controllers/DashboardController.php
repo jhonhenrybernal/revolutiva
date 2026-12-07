@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TeamRole;
+use App\Models\Organization;
 use App\Models\TeamInvitation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\URL;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,8 +34,16 @@ class DashboardController extends Controller
                 ],
             ]);
 
+        $team = $request->user()->currentTeam;
+        $organization = $team && $request->user()->teamRole($team)?->isAtLeast(TeamRole::Admin)
+            ? Organization::query()->where('team_id', $team->id)->where('status', 'ready')->first()
+            : null;
+
         return Inertia::render('Dashboard', [
             'pendingInvitations' => $pendingInvitations,
+            'candidateEntryUrl' => $organization
+                ? url(URL::temporarySignedRoute('candidate.entry', now()->addWeek(), ['organization' => $organization], absolute: false))
+                : null,
         ]);
     }
 }
