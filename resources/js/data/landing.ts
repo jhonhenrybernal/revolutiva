@@ -125,7 +125,7 @@ export const clientLogos: ClientLogo[] = [
 ];
 
 export const whatsapp = {
-    phone: '573505045195', // Indicativo de Colombia (57) + celular.
+    phone: '573006634776', // Número oficial. Indicativo de Colombia (57) + celular.
     message: 'Hola Revolutiva, quiero hablar sobre una contratación.',
 };
 
@@ -139,7 +139,7 @@ export const whatsappUrl = whatsappLink(whatsapp.message);
 /** Canales oficiales de contacto (footer). */
 export const contactChannels: ContactChannels = {
     email: 'revolutivath@gmail.com',
-    phone: { display: '350 504 5195', international: '+573505045195' },
+    phone: { display: '(+57) 300 6634776', international: '+573006634776' },
     linkedin: 'https://www.linkedin.com/company/revolutivath/',
     location: 'Bogotá, Colombia',
 };
