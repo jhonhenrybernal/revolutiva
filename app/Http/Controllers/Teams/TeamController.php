@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Teams;
 
+use App\Actions\Organizations\ProvisionOrganization;
 use App\Actions\Teams\CreateTeam;
 use App\Enums\TeamRole;
 use App\Http\Controllers\Controller;
@@ -14,8 +15,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 
 class TeamController extends Controller
 {
@@ -34,9 +37,25 @@ class TeamController extends Controller
     /**
      * Store a newly created team.
      */
-    public function store(SaveTeamRequest $request, CreateTeam $createTeam): RedirectResponse
-    {
-        $team = $createTeam->handle($request->user(), $request->validated('name'));
+    public function store(
+        SaveTeamRequest $request,
+        CreateTeam $createTeam,
+        ProvisionOrganization $provisionOrganization,
+    ): RedirectResponse {
+        $user = $request->user();
+        $team = $createTeam->handle($user, $request->validated('name'), switchToNewTeam: false);
+
+        try {
+            $provisionOrganization->handle($team);
+        } catch (Throwable $exception) {
+            report($exception);
+
+            throw ValidationException::withMessages([
+                'name' => 'No se pudo preparar la organización. Verifica los datos e inténtalo de nuevo.',
+            ]);
+        }
+
+        $user->switchTeam($team);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Team created.')]);
 

@@ -1,6 +1,8 @@
 <?php
 
+use App\Actions\Organizations\ProvisionOrganization;
 use App\Enums\TeamRole;
+use App\Models\Organization;
 use App\Models\Team;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -18,6 +20,13 @@ test('the teams index page can be rendered', function () {
 test('teams can be created', function () {
     $user = User::factory()->create();
 
+    $provisioning = Mockery::mock(ProvisionOrganization::class);
+    $provisioning->shouldReceive('handle')
+        ->once()
+        ->with(Mockery::type(Team::class))
+        ->andReturn(new Organization);
+    $this->instance(ProvisionOrganization::class, $provisioning);
+
     $response = $this
         ->actingAs($user)
         ->post(route('teams.store'), [
@@ -30,6 +39,7 @@ test('teams can be created', function () {
         'name' => 'Test Team',
         'is_personal' => false,
     ]);
+    expect($user->fresh()->current_team_id)->toEqual(Team::query()->where('name', 'Test Team')->value('id'));
 });
 
 test('personal team returns the team owned by the user', function () {
@@ -51,6 +61,13 @@ test('personal team returns the team owned by the user', function () {
 
 test('team slug uses next available suffix', function () {
     $user = User::factory()->create();
+
+    $provisioning = Mockery::mock(ProvisionOrganization::class);
+    $provisioning->shouldReceive('handle')
+        ->once()
+        ->with(Mockery::type(Team::class))
+        ->andReturn(new Organization);
+    $this->instance(ProvisionOrganization::class, $provisioning);
 
     Team::factory()->create(['name' => 'Acme', 'slug' => 'acme']);
     Team::factory()->create(['name' => 'Acme One', 'slug' => 'acme-1']);
@@ -251,7 +268,7 @@ test('members can leave non personal teams', function () {
         ->delete(route('teams.leave', $team));
 
     $response->assertRedirect(route('teams.index'));
-    $response->assertInertiaFlash('toast', ['type' => 'success', 'message' => "You left the team \"{$team->name}\""]);
+    $response->assertInertiaFlash('toast', ['type' => 'success', 'message' => "Saliste de la organización «{$team->name}»."]);
 
     expect($member->fresh()->belongsToTeam($team))->toBeFalse();
 });

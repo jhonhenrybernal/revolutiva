@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
+import { BookOpen, Building2, FolderGit2, LayoutGrid, UsersRound } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
@@ -17,30 +17,83 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as assessmentTemplatesIndex } from '@/routes/assessment-templates';
+import { index as candidatesIndex } from '@/routes/candidates';
+import { index as convocationsIndex } from '@/routes/convocations';
+import { index as organizationsIndex } from '@/routes/platform/organizations';
 import type { NavItem } from '@/types';
 
 const page = usePage();
+const isPlatform = computed(() => page.component.startsWith('platform/'));
 
 const dashboardUrl = computed(() =>
-    page.props.currentTeam ? dashboard(page.props.currentTeam.slug).url : '/',
+    isPlatform.value
+        ? organizationsIndex().url
+        : page.props.currentTeam
+          ? dashboard(page.props.currentTeam.slug).url
+          : '/',
 );
 
-const mainNavItems = computed<NavItem[]>(() => [
-    {
-        title: 'Dashboard',
-        href: dashboardUrl.value,
-        icon: LayoutGrid,
-    },
-]);
+const mainNavSections = computed(() => {
+    if (isPlatform.value) {
+        return [
+            {
+                title: 'Administración',
+                items: [
+                    {
+                        title: 'Organizaciones cliente',
+                        href: organizationsIndex().url,
+                        icon: Building2,
+                    },
+                ],
+            },
+        ];
+    }
+
+    const sections: Array<{ title: string; items: NavItem[] }> = [
+        {
+            title: 'General',
+            items: [{ title: 'Panel', href: dashboardUrl.value, icon: LayoutGrid }],
+        },
+    ];
+
+    if (
+        page.props.currentTeam &&
+        ['owner', 'admin'].includes(page.props.currentTeam.role ?? '')
+    ) {
+        sections.push({
+            title: 'Evaluación de talento',
+            items: [
+                {
+                    title: 'Candidatos',
+                    href: candidatesIndex(page.props.currentTeam.slug).url,
+                    icon: UsersRound,
+                },
+                {
+                    title: 'Convocatorias',
+                    href: convocationsIndex(page.props.currentTeam.slug).url,
+                    icon: LayoutGrid,
+                },
+                {
+                    title: 'Plantillas de evaluación',
+                    href: assessmentTemplatesIndex(page.props.currentTeam.slug).url,
+                    icon: BookOpen,
+                },
+            ],
+        });
+    }
+
+    return sections;
+});
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
+        title: 'Repositorio',
         href: 'https://github.com/laravel/vue-starter-kit',
         icon: FolderGit2,
     },
     {
-        title: 'Documentation',
+        title: 'Documentación',
         href: 'https://laravel.com/docs/starter-kits#vue',
         icon: BookOpen,
     },
@@ -59,7 +112,7 @@ const footerNavItems: NavItem[] = [
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
-            <SidebarMenu>
+            <SidebarMenu v-if="!isPlatform">
                 <SidebarMenuItem>
                     <TeamSwitcher />
                 </SidebarMenuItem>
@@ -67,11 +120,11 @@ const footerNavItems: NavItem[] = [
         </SidebarHeader>
 
         <SidebarContent>
-            <NavMain :items="mainNavItems" />
+            <NavMain :sections="mainNavSections" />
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
+            <NavFooter v-if="!isPlatform" :items="footerNavItems" />
             <NavUser />
         </SidebarFooter>
     </Sidebar>

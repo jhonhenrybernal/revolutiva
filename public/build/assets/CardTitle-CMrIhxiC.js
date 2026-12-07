@@ -1,0 +1,1 @@
+import{$t as e,Kt as t,Q as n,lr as r,or as i,st as a}from"./dist-nhFzJ50C.js";import{a as o}from"./button-DYlQt6ek.js";var s=a({__name:`CardTitle`,props:{class:{type:[Boolean,null,String,Object,Array]}},setup(a){let s=a;return(a,c)=>(t(),n(`h3`,{"data-slot":`card-title`,class:r(i(o)(`leading-none font-semibold`,s.class))},[e(a.$slots,`default`)],2))}});export{s as t};

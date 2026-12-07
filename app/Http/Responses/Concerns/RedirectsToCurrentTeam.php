@@ -10,6 +10,16 @@ trait RedirectsToCurrentTeam
 {
     protected function redirectPathForCurrentTeam(Request $request, string $redirect): string
     {
+        $user = $request->user();
+
+        if ($user?->can('manage-platform')) {
+            return route('platform.organizations.index');
+        }
+
+        if ($user && $user->is_candidate && ! $user->currentTeam) {
+            return route('candidate.home');
+        }
+
         $team = $this->currentTeam($request);
 
         URL::defaults(['current_team' => $team->slug]);

@@ -79,6 +79,64 @@
     }
 }
 
+/* La paleta del constructor toma sus colores del tema global de THINK OS. */
+#assessment-form-builder .form-wrap,
+#assessment-form-preview .form-wrap {
+    color: var(--foreground);
+    font-family: inherit;
+}
+
+#assessment-form-builder .form-wrap .stage-wrap,
+#assessment-form-builder .form-wrap .cb-wrap,
+#assessment-form-preview .form-wrap .stage-wrap {
+    color: var(--foreground);
+    background-color: var(--card);
+    border-color: var(--border);
+}
+
+#assessment-form-builder .form-wrap .frmb-control li,
+#assessment-form-builder .form-wrap .frmb .form-elements,
+#assessment-form-builder .form-wrap .frmb li,
+#assessment-form-preview .form-wrap .form-control {
+    color: var(--foreground);
+    background-color: var(--background);
+    border-color: var(--border);
+}
+
+#assessment-form-builder .form-wrap input,
+#assessment-form-builder .form-wrap select,
+#assessment-form-builder .form-wrap textarea,
+#assessment-form-preview .form-wrap input,
+#assessment-form-preview .form-wrap select,
+#assessment-form-preview .form-wrap textarea {
+    color: var(--foreground);
+    background-color: var(--background);
+    border-color: var(--input);
+    border-radius: var(--radius);
+}
+
+#assessment-form-builder .form-wrap button,
+#assessment-form-builder .form-wrap .btn,
+#assessment-form-builder .form-wrap .btn-primary,
+#assessment-form-preview .form-wrap button,
+#assessment-form-preview .form-wrap .btn-primary {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border-color: var(--primary);
+    border-radius: var(--radius);
+}
+
+#assessment-form-builder .form-wrap a,
+#assessment-form-builder .form-wrap .icon-button {
+    color: var(--primary);
+}
+
+#assessment-form-builder .form-wrap :focus-visible,
+#assessment-form-preview .form-wrap :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
 @layer utilities {
     body,
     html {

@@ -32,15 +32,15 @@ const navItems = [
 const capabilities = [
     {
         icon: Bot,
-        title: 'Automatizacion inteligente',
+        title: 'Automatización inteligente',
         description:
-            'Flujos que reducen tareas manuales y conectan areas comerciales, operativas y administrativas.',
+            'Flujos que reducen tareas manuales y conectan áreas comerciales, operativas y administrativas.',
     },
     {
         icon: DatabaseZap,
         title: 'Datos accionables',
         description:
-            'Dashboards, integraciones y modelos que convierten informacion dispersa en decisiones claras.',
+            'Paneles, integraciones y modelos que convierten información dispersa en decisiones claras.',
     },
     {
         icon: Layers3,
@@ -51,14 +51,14 @@ const capabilities = [
 ];
 
 const process = [
-    'Mapeamos la operacion y priorizamos los puntos de mayor impacto.',
-    'Disenamos prototipos rapidos para validar experiencia, datos y flujo.',
+    'Mapeamos la operación y priorizamos los puntos de mayor impacto.',
+    'Diseñamos prototipos rápidos para validar experiencia, datos y flujo.',
     'Construimos, medimos y mejoramos con entregas cortas y trazables.',
 ];
 
 const metrics = [
     { value: '35%', label: 'menos tiempo operativo en procesos repetitivos' },
-    { value: '3x', label: 'mas visibilidad para tomar decisiones semanales' },
+    { value: '3x', label: 'más visibilidad para tomar decisiones semanales' },
     { value: '24/7', label: 'sistemas disponibles para equipos y clientes' },
 ];
 </script>
@@ -67,7 +67,7 @@ const metrics = [
     <Head title="Revolutiva">
         <meta
             name="description"
-            content="Revolutiva crea automatizacion, datos y software a la medida para empresas que quieren operar mejor."
+            content="Revolutiva crea automatización, soluciones de datos y software a la medida para empresas que quieren operar mejor."
         />
     </Head>
 
@@ -104,7 +104,7 @@ const metrics = [
                             :href="dashboardUrl"
                             class="inline-flex items-center gap-2 rounded-md border border-white/18 px-4 py-2 text-sm font-medium text-white transition hover:border-white/40"
                         >
-                            Dashboard
+                            Panel
                             <ChevronRight class="h-4 w-4" />
                         </Link>
                         <template v-else>
@@ -127,7 +127,7 @@ const metrics = [
                     <button
                         type="button"
                         class="grid h-10 w-10 place-items-center rounded-md border border-white/15 text-white md:hidden"
-                        aria-label="Abrir menu"
+                        aria-label="Abrir menú"
                         @click="menuOpen = !menuOpen"
                     >
                         <X v-if="menuOpen" class="h-5 w-5" />
@@ -152,7 +152,7 @@ const metrics = [
                         :href="$page.props.auth.user ? dashboardUrl : login()"
                         class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#3fcb8f] px-4 py-3 text-sm font-semibold text-[#0e211c]"
                     >
-                        {{ $page.props.auth.user ? 'Dashboard' : 'Ingresar' }}
+                        {{ $page.props.auth.user ? 'Panel' : 'Ingresar' }}
                         <ArrowRight class="h-4 w-4" />
                     </Link>
                 </div>
@@ -163,14 +163,14 @@ const metrics = [
                             class="mb-7 inline-flex items-center gap-2 rounded-md border border-white/14 bg-white/8 px-3 py-2 text-sm text-white/82"
                         >
                             <Sparkles class="h-4 w-4 text-[#3fcb8f]" />
-                            Transformacion digital con foco operativo
+                            Transformación digital con foco operativo
                         </div>
                         <h1 class="max-w-4xl text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
-                            Software, datos y automatizacion para empresas que quieren avanzar.
+                            Software, datos y automatización para empresas que quieren avanzar.
                         </h1>
                         <p class="mt-6 max-w-2xl text-lg leading-8 text-white/72">
-                            Revolutiva disena y construye soluciones digitales que eliminan friccion,
-                            ordenan la informacion y convierten procesos complejos en sistemas simples
+                            Revolutiva diseña y construye soluciones digitales que eliminan fricción,
+                            ordenan la información y convierten procesos complejos en sistemas simples
                             de operar.
                         </p>
                         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -178,7 +178,7 @@ const metrics = [
                                 :href="$page.props.auth.user ? dashboardUrl : register()"
                                 class="inline-flex items-center justify-center gap-2 rounded-md bg-[#3fcb8f] px-6 py-3 text-sm font-bold text-[#0e211c] transition hover:bg-[#65d9a6]"
                             >
-                                {{ $page.props.auth.user ? 'Ir al dashboard' : 'Crear cuenta' }}
+                                {{ $page.props.auth.user ? 'Ir al panel' : 'Crear cuenta' }}
                                 <ArrowRight class="h-4 w-4" />
                             </Link>
                             <a
@@ -220,7 +220,7 @@ const metrics = [
             <div class="max-w-3xl">
                 <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#25775a]">Soluciones</p>
                 <h2 class="mt-3 text-4xl font-semibold leading-tight text-[#16201d]">
-                    Tecnologia hecha para la operacion, no para el cajon de ideas.
+                    Tecnología hecha para la operación, no para el cajón de ideas.
                 </h2>
             </div>
             <div class="mt-10 grid gap-5 md:grid-cols-3">
@@ -267,11 +267,11 @@ const metrics = [
                     <div>
                         <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#8ae4b8]">Resultados</p>
                         <h2 class="mt-3 text-4xl font-semibold leading-tight">
-                            Menos friccion, mas trazabilidad y mejores decisiones.
+                        Menos fricción, más trazabilidad y mejores decisiones.
                         </h2>
                         <p class="mt-5 max-w-2xl leading-8 text-white/72">
                             Construimos con una mirada integral: experiencia de usuario, arquitectura,
-                            seguridad y medicion continua para que cada entrega tenga impacto real.
+                            seguridad y medición continua para que cada entrega tenga impacto real.
                         </p>
                     </div>
                     <div class="space-y-4">
@@ -285,7 +285,7 @@ const metrics = [
                         </div>
                         <div class="flex items-start gap-3">
                             <LockKeyhole class="mt-1 h-5 w-5 shrink-0 text-[#8ae4b8]" />
-                            <p class="text-white/78">Buenas practicas de seguridad desde el diseno.</p>
+                            <p class="text-white/78">Buenas prácticas de seguridad desde el diseño.</p>
                         </div>
                     </div>
                 </div>

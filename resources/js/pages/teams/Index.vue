@@ -36,7 +36,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Teams',
+                title: 'Organizaciones',
                 href: index(),
             },
         ],
@@ -45,21 +45,21 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Teams" />
+    <Head title="Organizaciones" />
 
-    <h1 class="sr-only">Teams</h1>
+    <h1 class="sr-only">Organizaciones</h1>
 
     <div class="flex flex-col space-y-6">
         <div class="flex items-center justify-between">
             <Heading
                 variant="small"
-                title="Teams"
-                description="Manage your teams and team memberships"
+                title="Organizaciones"
+                description="Administra las organizaciones a las que perteneces"
             />
 
             <CreateTeamModal>
                 <Button data-test="teams-new-team-button">
-                    <Plus /> New team
+                    <Plus /> Nueva organización
                 </Button>
             </CreateTeamModal>
         </div>
@@ -99,7 +99,7 @@ defineOptions({
                                 </Button>
                             </TooltipTrigger>
                             <TooltipContent>
-                                <p>Leave team</p>
+                                <p>Salir de la organización</p>
                             </TooltipContent>
                         </Tooltip>
 
@@ -117,7 +117,7 @@ defineOptions({
                                 </Button>
                             </TooltipTrigger>
                             <TooltipContent>
-                                <p>View team</p>
+                                <p>Ver organización</p>
                             </TooltipContent>
                         </Tooltip>
 
@@ -135,7 +135,7 @@ defineOptions({
                                 </Button>
                             </TooltipTrigger>
                             <TooltipContent>
-                                <p>Edit team</p>
+                                <p>Editar organización</p>
                             </TooltipContent>
                         </Tooltip>
                     </div>
@@ -146,7 +146,7 @@ defineOptions({
                 v-if="teams.length === 0"
                 class="text-muted-foreground py-8 text-center"
             >
-                You don't belong to any teams yet.
+                Todavía no perteneces a ninguna organización.
             </p>
         </div>
     </div>
