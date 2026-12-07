@@ -393,7 +393,34 @@
       "app.css"
     ],
     "src": "resources/css/app.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/DarkerGrotesque-Medium-BEovwiYF.woff2",
+      "assets/DarkerGrotesque-SemiBold-CY709WZx.woff2",
+      "assets/DarkerGrotesque-Bold-CeUNU9Fq.woff2",
+      "assets/DarkerGrotesque-ExtraBold-C4s70N8R.woff2",
+      "assets/DarkerGrotesque-Black-C5k4XW6O.woff2"
+    ]
+  },
+  "resources/fonts/darker-grotesque/DarkerGrotesque-Black.woff2": {
+    "file": "assets/DarkerGrotesque-Black-C5k4XW6O.woff2",
+    "src": "resources/fonts/darker-grotesque/DarkerGrotesque-Black.woff2"
+  },
+  "resources/fonts/darker-grotesque/DarkerGrotesque-Bold.woff2": {
+    "file": "assets/DarkerGrotesque-Bold-CeUNU9Fq.woff2",
+    "src": "resources/fonts/darker-grotesque/DarkerGrotesque-Bold.woff2"
+  },
+  "resources/fonts/darker-grotesque/DarkerGrotesque-ExtraBold.woff2": {
+    "file": "assets/DarkerGrotesque-ExtraBold-C4s70N8R.woff2",
+    "src": "resources/fonts/darker-grotesque/DarkerGrotesque-ExtraBold.woff2"
+  },
+  "resources/fonts/darker-grotesque/DarkerGrotesque-Medium.woff2": {
+    "file": "assets/DarkerGrotesque-Medium-BEovwiYF.woff2",
+    "src": "resources/fonts/darker-grotesque/DarkerGrotesque-Medium.woff2"
+  },
+  "resources/fonts/darker-grotesque/DarkerGrotesque-SemiBold.woff2": {
+    "file": "assets/DarkerGrotesque-SemiBold-CY709WZx.woff2",
+    "src": "resources/fonts/darker-grotesque/DarkerGrotesque-SemiBold.woff2"
   },
   "resources/js/app.ts": {
     "file": "assets/app-xqmNjLSz.js",
