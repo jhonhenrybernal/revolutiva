@@ -5,7 +5,9 @@ use App\Http\Controllers\Candidates\CandidateController;
 use App\Http\Controllers\Candidates\CandidateEntryController;
 use App\Http\Controllers\Candidates\InternalCandidateController;
 use App\Http\Controllers\Convocations\ConvocationController;
+use App\Http\Controllers\ContactLeadController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LaunchSubscriberController;
 use App\Http\Controllers\Platform\OrganizationIndexController;
 use App\Http\Controllers\Platform\OrganizationStoreController;
 use App\Http\Controllers\Teams\TeamInvitationController;
@@ -13,6 +15,14 @@ use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
+
+Route::post('contacto', [ContactLeadController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact-leads.store');
+
+Route::post('lanzamiento-think-os', [LaunchSubscriberController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('launch-subscribers.store');
 
 Route::get('platform/organizations', OrganizationIndexController::class)
     ->middleware(['auth', 'verified', 'can:manage-platform'])
