@@ -33,13 +33,13 @@ function openContact() {
                 class="shrink-0"
                 aria-label="Revolutiva THiNK LAB, ir al inicio"
             >
-                <!-- Tamaño mínimo digital del manual: 242 x 80 px en escritorio -->
+                <!-- Reducido para alinearlo con los botones del menú (el manual pide mínimo 242 x 80 px) -->
                 <img
                     src="/images/brand/logo-revolutiva-fondo-claro.png"
                     alt="Revolutiva THiNK LAB"
                     width="242"
                     height="78"
-                    class="h-auto w-[180px] sm:w-[242px]"
+                    class="h-auto w-[150px] sm:w-[196px]"
                 />
             </a>
 
