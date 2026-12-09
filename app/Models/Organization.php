@@ -2,11 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Stancl\Tenancy\Contracts\TenantWithDatabase;
 use Stancl\Tenancy\Database\Concerns\HasDatabase;
 use Stancl\Tenancy\Database\Models\Tenant;
 
 /** @property string $status */
+#[Hidden([
+    'data',
+    'tenancy_db_connection',
+    'tenancy_db_host',
+    'tenancy_db_port',
+    'tenancy_db_name',
+    'tenancy_db_username',
+    'tenancy_db_password',
+])]
 class Organization extends Tenant implements TenantWithDatabase
 {
     use HasDatabase;
@@ -26,6 +36,13 @@ class Organization extends Tenant implements TenantWithDatabase
                 tenancy()->end();
             }
         }
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'tenancy_db_password' => 'encrypted',
+        ];
     }
 
     /** @return list<string> */

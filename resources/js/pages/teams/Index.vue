@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import { Eye, LogOut, Pencil, Plus } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import CreateTeamModal from '@/components/CreateTeamModal.vue';
 import Heading from '@/components/Heading.vue';
 import LeaveTeamModal from '@/components/LeaveTeamModal.vue';
@@ -21,6 +21,11 @@ type Props = {
 };
 
 defineProps<Props>();
+
+const page = usePage();
+const canCreateOrganizationFromAccount = computed(
+    () => page.props.canCreateOrganizationFromAccount,
+);
 
 const leaveTeamDialogOpen = ref(false);
 const teamLeaving = ref<Team | null>(null);
@@ -57,12 +62,16 @@ defineOptions({
                 description="Administra las organizaciones a las que perteneces"
             />
 
-            <CreateTeamModal>
+            <CreateTeamModal v-if="canCreateOrganizationFromAccount">
                 <Button data-test="teams-new-team-button">
                     <Plus /> Nueva organización
                 </Button>
             </CreateTeamModal>
         </div>
+
+        <p v-if="!canCreateOrganizationFromAccount" class="text-muted-foreground text-sm">
+            Con el aprovisionamiento manual, el superadministrador debe crear y configurar la base de cada organización.
+        </p>
 
         <div class="space-y-3">
             <div

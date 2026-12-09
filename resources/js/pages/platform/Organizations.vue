@@ -10,6 +10,8 @@ import { index as organizationsIndex, store } from '@/routes/platform/organizati
 
 defineProps<{
     organizations: { id: string; name: string; status: string }[];
+    automaticDatabaseCreation: boolean;
+    databaseDefaults: { host: string; port: string | number };
 }>();
 
 defineOptions({
@@ -37,7 +39,14 @@ const statuses: Record<string, string> = {
             </CardHeader>
             <CardContent>
                 <Form v-bind="store.form()" reset-on-success class="space-y-4" v-slot="{ errors, processing }">
-                    <div class="grid gap-4 md:grid-cols-3">
+                    <p class="text-sm text-muted-foreground">
+                        {{ automaticDatabaseCreation
+                            ? 'La aplicación creará y preparará una base MySQL independiente para esta organización.'
+                            : 'Conecta una base MySQL vacía, creada en el mismo servidor de la aplicación. Se validará la conexión y se ejecutarán las migraciones antes de activarla.' }}
+                    </p>
+                    <InputError :message="errors.tenant_database" />
+
+                    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                         <div class="space-y-2">
                             <Label for="name">Nombre de la empresa</Label>
                             <Input id="name" name="name" required />
@@ -53,8 +62,36 @@ const statuses: Record<string, string> = {
                             <Input id="owner_email" name="owner_email" type="email" required />
                             <InputError :message="errors.owner_email" />
                         </div>
+
+                        <template v-if="!automaticDatabaseCreation">
+                            <div class="space-y-2">
+                                <Label for="database_host">Servidor MySQL</Label>
+                                <Input id="database_host" name="database_host" :default-value="databaseDefaults.host" required autocomplete="off" />
+                                <InputError :message="errors.database_host" />
+                            </div>
+                            <div class="space-y-2">
+                                <Label for="database_port">Puerto</Label>
+                                <Input id="database_port" name="database_port" type="number" min="1" max="65535" :default-value="databaseDefaults.port" required />
+                                <InputError :message="errors.database_port" />
+                            </div>
+                            <div class="space-y-2">
+                                <Label for="database_name">Nombre de la base existente</Label>
+                                <Input id="database_name" name="database_name" required autocomplete="off" />
+                                <InputError :message="errors.database_name" />
+                            </div>
+                            <div class="space-y-2">
+                                <Label for="database_username">Usuario MySQL</Label>
+                                <Input id="database_username" name="database_username" required autocomplete="username" />
+                                <InputError :message="errors.database_username" />
+                            </div>
+                            <div class="space-y-2">
+                                <Label for="database_password">Contraseña MySQL</Label>
+                                <Input id="database_password" name="database_password" type="password" required autocomplete="new-password" />
+                                <InputError :message="errors.database_password" />
+                            </div>
+                        </template>
                     </div>
-                    <Button type="submit" :disabled="processing">Crear organización</Button>
+                    <Button type="submit" :disabled="processing">Crear / reintentar organización</Button>
                 </Form>
             </CardContent>
         </Card>
@@ -79,7 +116,12 @@ const statuses: Record<string, string> = {
                         </thead>
                         <tbody class="divide-y">
                             <tr v-for="organization in organizations" :key="organization.id">
-                                <th scope="row" class="px-4 py-3 font-medium">{{ organization.name }}</th>
+                                <th scope="row" class="px-4 py-3 text-left font-medium">
+                                    <div>{{ organization.name }}</div>
+                                    <p v-if="organization.status === 'failed'" class="mt-1 text-xs font-normal text-muted-foreground">
+                                        Para reintentar, vuelve a enviar en el formulario el mismo nombre de empresa y correo administrador con los datos corregidos.
+                                    </p>
+                                </th>
                                 <td class="px-4 py-3">
                                     <Badge :variant="organization.status === 'failed' ? 'destructive' : 'secondary'">
                                         {{ statuses[organization.status] ?? organization.status }}

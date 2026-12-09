@@ -42,6 +42,12 @@ class TeamController extends Controller
         CreateTeam $createTeam,
         ProvisionOrganization $provisionOrganization,
     ): RedirectResponse {
+        if (! config('tenancy.database.auto_create')) {
+            throw ValidationException::withMessages([
+                'name' => 'Con el modo manual activo, solicita el alta al superadministrador para que configure la base de la organización.',
+            ]);
+        }
+
         $user = $request->user();
         $team = $createTeam->handle($user, $request->validated('name'), switchToNewTeam: false);
 

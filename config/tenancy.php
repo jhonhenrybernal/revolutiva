@@ -15,6 +15,7 @@ return [
     'bootstrappers' => [DatabaseTenancyBootstrapper::class],
     'database' => [
         'central_connection' => env('DB_CONNECTION', 'sqlite'),
+        'auto_create' => env('TENANCY_DATABASE_AUTO_CREATE', false),
         'template_tenant_connection' => null,
         'prefix' => env('APP_ENV') === 'testing' ? 'rvt_tenancy_testing_' : 'rvt_tenant_',
         'suffix' => '',

@@ -15,7 +15,7 @@ class CreateClientOrganization
     public function __construct(private ProvisionOrganization $provision) {}
 
     /** @return array{Organization, User} */
-    public function handle(string $name, string $ownerName, string $email): array
+    public function handle(string $name, string $ownerName, string $email, ?array $databaseConnection = null): array
     {
         $email = Str::lower($email);
         $existingOwner = User::query()->where('email', $email)->first();
@@ -27,7 +27,7 @@ class CreateClientOrganization
         $slug = 'client-'.substr(hash('sha256', Str::lower($name).'|'.$email), 0, 24);
 
         $team = Team::query()->firstOrCreate(['slug' => $slug], ['name' => $name, 'is_personal' => false]);
-        $organization = $this->provision->handle($team);
+        $organization = $this->provision->handle($team, $databaseConnection);
 
         $owner = DB::transaction(function () use ($email, $ownerName, $team): User {
             $owner = User::query()->firstOrCreate(['email' => $email], ['name' => $ownerName, 'password' => Str::random(64)]);

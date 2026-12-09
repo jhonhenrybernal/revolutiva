@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Platform;
 
 use App\Actions\Organizations\CreateClientOrganization;
+use App\Actions\Organizations\TenantProvisioningException;
 use App\Http\Requests\Platform\StoreOrganizationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Throwable;
 
@@ -13,7 +15,23 @@ class OrganizationStoreController
 {
     public function __invoke(StoreOrganizationRequest $request, CreateClientOrganization $create): RedirectResponse
     {
-        [$organization, $owner] = $create->handle($request->validated('name'), $request->validated('owner_name'), $request->validated('owner_email'));
+        $data = $request->validated();
+        $databaseConnection = config('tenancy.database.auto_create')
+            ? null
+            : [
+                'host' => $data['database_host'],
+                'port' => (int) $data['database_port'],
+                'database' => $data['database_name'],
+                'username' => $data['database_username'],
+                'password' => $data['database_password'],
+            ];
+
+        try {
+            [, $owner] = $create->handle($data['name'], $data['owner_name'], $data['owner_email'], $databaseConnection);
+        } catch (TenantProvisioningException $exception) {
+            throw ValidationException::withMessages(['tenant_database' => $exception->getMessage()]);
+        }
+
         $message = 'Organización activa.';
 
         if (! $owner->hasVerifiedEmail()) {

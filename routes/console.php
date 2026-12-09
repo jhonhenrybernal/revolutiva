@@ -14,6 +14,12 @@ Schedule::call(function () {
 })->daily()->description('Delete expired team invitations');
 
 Artisan::command('organizations:provision {team : ID del equipo}', function (ProvisionOrganization $provision): int {
+    if (! config('tenancy.database.auto_create')) {
+        $this->error('El modo manual no acepta credenciales por consola. Usa el panel de superadministración para configurar la base existente.');
+
+        return self::FAILURE;
+    }
+
     $team = Team::query()->whereKey($this->argument('team'))->firstOrFail();
     $organization = $provision->handle($team);
 
