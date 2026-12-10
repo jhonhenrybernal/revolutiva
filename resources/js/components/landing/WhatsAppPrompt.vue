@@ -3,6 +3,7 @@ import { useIdle } from '@vueuse/core';
 import { X } from '@lucide/vue';
 import { ref, watch } from 'vue';
 import LandingButton from '@/components/landing/LandingButton.vue';
+import WhatsAppIcon from '@/components/landing/WhatsAppIcon.vue';
 import {
     Dialog,
     DialogClose,
@@ -80,12 +81,7 @@ watch(idle, (isIdle) => {
                 class="bg-rv-whatsapp motion-safe:animate-rv-pulse relative mx-auto grid size-[84px] place-items-center rounded-full shadow-[0_0_0_8px_rgb(37_211_102/0.15)]"
                 aria-hidden="true"
             >
-                <!-- Ícono de WhatsApp -->
-                <svg viewBox="0 0 32 32" class="size-[46px] fill-white">
-                    <path
-                        d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 10 5 16 5s11 4.9 11 10.8-4.9 10.5-11 10.5zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"
-                    />
-                </svg>
+                <WhatsAppIcon class="size-[46px] fill-white" />
             </div>
 
             <DialogTitle

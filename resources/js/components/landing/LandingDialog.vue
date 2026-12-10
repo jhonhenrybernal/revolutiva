@@ -27,7 +27,7 @@ watch(open, (isOpen) => {
     <Dialog v-model:open="open">
         <DialogContent
             :show-close-button="false"
-            class="bg-rv-beige font-rv text-rv-azul max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-3xl border-0 p-0 sm:max-w-[500px]"
+            class="bg-rv-beige font-rv text-rv-azul max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden rounded-3xl border-0 p-0 sm:max-w-[500px]"
         >
             <DialogClose
                 class="border-rv-azul/25 bg-rv-beige hover:border-rv-azul/60 absolute top-3.5 right-3.5 z-10 grid size-10 place-items-center rounded-full border-2 transition"
@@ -43,7 +43,8 @@ watch(open, (isOpen) => {
                 class="bg-rv-azul"
             />
 
-            <div class="px-5 pt-6 pb-7 sm:px-7">
+            <!-- Solo el formulario se desplaza: así la barra de scroll no recorta el patrón -->
+            <div class="overflow-y-auto px-5 pt-6 pb-7 sm:px-7">
                 <slot :form-key="formKey" />
             </div>
         </DialogContent>

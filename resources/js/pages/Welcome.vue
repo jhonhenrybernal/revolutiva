@@ -10,6 +10,7 @@ import LandingHeader from '@/components/landing/LandingHeader.vue';
 import LaunchDialog from '@/components/landing/LaunchDialog.vue';
 import MethodologySection from '@/components/landing/MethodologySection.vue';
 import ServicesSection from '@/components/landing/ServicesSection.vue';
+import WhatsAppFloat from '@/components/landing/WhatsAppFloat.vue';
 import WhatsAppPrompt from '@/components/landing/WhatsAppPrompt.vue';
 import {
     clientLogos,
@@ -72,4 +73,7 @@ const launchOpen = ref(false);
     <ContactDialog v-model:open="contactOpen" />
     <LaunchDialog v-model:open="launchOpen" />
     <WhatsAppPrompt :blocked="contactOpen || launchOpen" />
+
+    <!-- Botón de WhatsApp fijo en la esquina inferior derecha -->
+    <WhatsAppFloat />
 </template>
