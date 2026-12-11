@@ -21,6 +21,7 @@ import { index as assessmentTemplatesIndex } from '@/routes/assessment-templates
 import { index as candidatesIndex } from '@/routes/candidates';
 import { index as convocationsIndex } from '@/routes/convocations';
 import { index as organizationsIndex } from '@/routes/platform/organizations';
+import { index as organizationRegistrationsIndex } from '@/routes/platform/organization-registrations';
 import type { NavItem } from '@/types';
 
 const page = usePage();
@@ -44,6 +45,11 @@ const mainNavSections = computed(() => {
                         title: 'Organizaciones cliente',
                         href: organizationsIndex().url,
                         icon: Building2,
+                    },
+                    {
+                        title: 'Solicitudes de empresas',
+                        href: organizationRegistrationsIndex().url,
+                        icon: UsersRound,
                     },
                 ],
             },

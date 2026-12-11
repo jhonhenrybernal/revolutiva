@@ -4,11 +4,14 @@ use App\Http\Controllers\AssessmentTemplates\AssessmentTemplateController;
 use App\Http\Controllers\Candidates\CandidateController;
 use App\Http\Controllers\Candidates\CandidateEntryController;
 use App\Http\Controllers\Candidates\InternalCandidateController;
-use App\Http\Controllers\Convocations\ConvocationController;
 use App\Http\Controllers\ContactLeadController;
+use App\Http\Controllers\Convocations\ConvocationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LaunchSubscriberController;
+use App\Http\Controllers\OrganizationRegistrationController;
 use App\Http\Controllers\Platform\OrganizationIndexController;
+use App\Http\Controllers\Platform\OrganizationRegistrationIndexController;
+use App\Http\Controllers\Platform\OrganizationRegistrationProvisionController;
 use App\Http\Controllers\Platform\OrganizationStoreController;
 use App\Http\Controllers\Teams\TeamInvitationController;
 use App\Http\Middleware\EnsureTeamMembership;
@@ -24,6 +27,16 @@ Route::post('lanzamiento-think-os', [LaunchSubscriberController::class, 'store']
     ->middleware('throttle:5,1')
     ->name('launch-subscribers.store');
 
+Route::prefix('registro/empresa')->name('organizations.register.')->controller(OrganizationRegistrationController::class)->group(function (): void {
+    Route::get('/', 'create')->name('create');
+    Route::post('/', 'store')->middleware('throttle:5,1')->name('store');
+    Route::post('/reenviar', 'resend')->middleware('throttle:3,1')->name('resend');
+    Route::get('/enviado', 'sent')->name('sent');
+    Route::get('/completar/{organizationRegistration}', 'complete')->middleware('signed:relative')->name('complete.show');
+    Route::post('/completar/{organizationRegistration}', 'storeCompletion')->middleware(['signed:relative', 'throttle:5,1'])->name('complete.store');
+    Route::get('/pendiente', 'pending')->name('pending');
+});
+
 Route::get('platform/organizations', OrganizationIndexController::class)
     ->middleware(['auth', 'verified', 'can:manage-platform'])
     ->name('platform.organizations.index');
@@ -31,6 +44,14 @@ Route::get('platform/organizations', OrganizationIndexController::class)
 Route::post('platform/organizations', OrganizationStoreController::class)
     ->middleware(['auth', 'verified', 'can:manage-platform', 'throttle:10,1'])
     ->name('platform.organizations.store');
+
+Route::get('platform/organization-registrations', OrganizationRegistrationIndexController::class)
+    ->middleware(['auth', 'verified', 'can:manage-platform'])
+    ->name('platform.organization-registrations.index');
+
+Route::post('platform/organization-registrations/{organizationRegistration}/provision', OrganizationRegistrationProvisionController::class)
+    ->middleware(['auth', 'verified', 'can:manage-platform', 'throttle:10,1'])
+    ->name('platform.organization-registrations.provision');
 
 Route::inertia('candidate/account', 'auth/CandidateHome')->middleware('auth')->name('candidate.home');
 Route::get('candidate/register/{organization}', [CandidateEntryController::class, 'show'])

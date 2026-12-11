@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, Link } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import PasskeyVerify from '@/components/PasskeyVerify.vue';
@@ -13,6 +13,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
+import { create as registerOrganization } from '@/routes/organizations/register';
 import type { TeamInvitationContext } from '@/types';
 
 defineOptions({
@@ -126,6 +127,9 @@ defineProps<{
             >
                 Crear cuenta
             </TextLink>
+        </div>
+        <div class="text-center text-sm">
+            <Link :href="registerOrganization().url" class="underline underline-offset-4">Registrar una empresa</Link>
         </div>
     </Form>
 </template>

@@ -5,6 +5,7 @@ import { computed, ref } from 'vue';
 import LandingButton from '@/components/landing/LandingButton.vue';
 import { navItems } from '@/data/landing';
 import { dashboard, login } from '@/routes';
+import { create as registerOrganization } from '@/routes/organizations/register';
 
 const emit = defineEmits<{
     /** Abre el formulario "Hablemos". */
@@ -73,6 +74,9 @@ function openContact() {
                 >
                     Ingresar
                 </Link>
+                <Link :href="registerOrganization().url" class="px-3 py-2 text-lg font-semibold opacity-85 transition hover:opacity-100">
+                    Registrar empresa
+                </Link>
                 <LandingButton @click="openContact">
                     Hablemos
                     <ArrowRight class="size-5" />
@@ -110,6 +114,9 @@ function openContact() {
                     class="border-rv-azul/25 inline-flex w-full items-center justify-center rounded-[10px] border px-4 py-3 text-xl font-bold"
                 >
                     {{ $page.props.auth.user ? 'Ir a THiNK OS' : 'Ingresar' }}
+                </Link>
+                <Link :href="registerOrganization().url" class="inline-flex w-full items-center justify-center rounded-[10px] border px-4 py-3 text-lg font-semibold">
+                    Registrar empresa
                 </Link>
                 <LandingButton class="w-full py-3" @click="openContact">
                     Hablemos

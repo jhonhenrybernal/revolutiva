@@ -2,6 +2,7 @@
 
 namespace App\Http\Responses\Concerns;
 
+use App\Models\OrganizationRegistrationRequest;
 use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
@@ -18,6 +19,13 @@ trait RedirectsToCurrentTeam
 
         if ($user && $user->is_candidate && ! $user->currentTeam) {
             return route('candidate.home');
+        }
+
+        if ($user && ! $user->currentTeam && OrganizationRegistrationRequest::query()
+            ->where('user_id', $user->id)
+            ->where('status', 'pending_review')
+            ->exists()) {
+            return route('organizations.register.pending');
         }
 
         $team = $this->currentTeam($request);
