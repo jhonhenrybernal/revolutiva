@@ -24,8 +24,8 @@ class OrganizationRegistrationIndexController
                 ->map(fn (object $organization): array => ['id' => $organization->id, 'name' => $organization->name, 'status' => $organization->status]),
             'automaticDatabaseCreation' => (bool) config('tenancy.database.auto_create'),
             'databaseDefaults' => [
-                'host' => config('database.connections.mysql.host', '127.0.0.1'),
-                'port' => config('database.connections.mysql.port', 3306),
+                'host' => config('tenancy.database.manual_connection.host'),
+                'port' => config('tenancy.database.manual_connection.port'),
             ],
         ]);
     }

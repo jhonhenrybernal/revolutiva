@@ -13,8 +13,8 @@ class OrganizationIndexController
         return Inertia::render('platform/Organizations', [
             'automaticDatabaseCreation' => (bool) config('tenancy.database.auto_create'),
             'databaseDefaults' => [
-                'host' => config('database.connections.mysql.host', '127.0.0.1'),
-                'port' => config('database.connections.mysql.port', 3306),
+                'host' => config('tenancy.database.manual_connection.host'),
+                'port' => config('tenancy.database.manual_connection.port'),
             ],
             'organizations' => Organization::query()
                 ->select(['id', 'name', 'status'])

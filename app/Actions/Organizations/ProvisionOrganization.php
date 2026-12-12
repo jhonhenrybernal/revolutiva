@@ -111,11 +111,11 @@ class ProvisionOrganization
         $central = DB::connection(config('tenancy.database.central_connection'));
         $databaseName = Str::lower($databaseConnection['database']);
         $centralDatabase = Str::lower((string) $central->getDatabaseName());
-        $centralHost = Str::lower((string) $central->getConfig('host'));
-        $centralPort = (int) $central->getConfig('port');
+        $manualHost = Str::lower((string) config('tenancy.database.manual_connection.host'));
+        $manualPort = (int) config('tenancy.database.manual_connection.port');
 
-        if (Str::lower($databaseConnection['host']) !== $centralHost || $databaseConnection['port'] !== $centralPort) {
-            throw new TenantProvisioningException('La base tenant debe estar en el mismo servidor MySQL configurado para la aplicación.');
+        if (Str::lower($databaseConnection['host']) !== $manualHost || $databaseConnection['port'] !== $manualPort) {
+            throw new TenantProvisioningException('El servidor y puerto deben coincidir con la conexión tenant manual configurada para esta aplicación.');
         }
 
         if ($databaseName === $centralDatabase || in_array($databaseName, ['mysql', 'information_schema', 'performance_schema', 'sys'], true)) {
