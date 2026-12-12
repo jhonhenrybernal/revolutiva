@@ -47,7 +47,7 @@ const mainNavSections = computed(() => {
                         icon: Building2,
                     },
                     {
-                        title: 'Solicitudes de empresas',
+                        title: 'Solicitudes de clientes',
                         href: organizationRegistrationsIndex().url,
                         icon: UsersRound,
                     },

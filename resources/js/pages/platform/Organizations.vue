@@ -11,7 +11,7 @@ import { index as organizationsIndex, store } from '@/routes/platform/organizati
 defineProps<{
     organizations: { id: string; name: string; status: string }[];
     automaticDatabaseCreation: boolean;
-    databaseDefaults: { host: string; port: string | number };
+    databaseDefaults: { host: string; port: string | number; hostPortEditable: boolean };
 }>();
 
 defineOptions({
@@ -42,7 +42,9 @@ const statuses: Record<string, string> = {
                     <p class="text-sm text-muted-foreground">
                         {{ automaticDatabaseCreation
                             ? 'La aplicación creará y preparará una base MySQL independiente para esta organización.'
-                            : 'Conecta una base MySQL vacía, creada en el mismo servidor de la aplicación. Se validará la conexión y se ejecutarán las migraciones antes de activarla.' }}
+                            : databaseDefaults.hostPortEditable
+                                ? 'Conecta una base MySQL vacía. Puedes indicar un servidor y puerto independientes para esta organización; se validará la conexión y se ejecutarán las migraciones antes de activarla.'
+                                : 'Conecta una base MySQL vacía. El servidor y puerto se toman de la configuración y no se pueden editar aquí; se validará la conexión y se ejecutarán las migraciones antes de activarla.' }}
                     </p>
                     <InputError :message="errors.tenant_database" />
 
@@ -66,12 +68,12 @@ const statuses: Record<string, string> = {
                         <template v-if="!automaticDatabaseCreation">
                             <div class="space-y-2">
                                 <Label for="database_host">Servidor MySQL</Label>
-                                <Input id="database_host" name="database_host" :default-value="databaseDefaults.host" required autocomplete="off" />
+                                <Input id="database_host" name="database_host" :default-value="databaseDefaults.host" :disabled="!databaseDefaults.hostPortEditable" required autocomplete="off" />
                                 <InputError :message="errors.database_host" />
                             </div>
                             <div class="space-y-2">
                                 <Label for="database_port">Puerto</Label>
-                                <Input id="database_port" name="database_port" type="number" min="1" max="65535" :default-value="databaseDefaults.port" required />
+                                <Input id="database_port" name="database_port" type="number" min="1" max="65535" :default-value="databaseDefaults.port" :disabled="!databaseDefaults.hostPortEditable" required />
                                 <InputError :message="errors.database_port" />
                             </div>
                             <div class="space-y-2">

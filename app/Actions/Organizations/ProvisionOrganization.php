@@ -111,11 +111,16 @@ class ProvisionOrganization
         $central = DB::connection(config('tenancy.database.central_connection'));
         $databaseName = Str::lower($databaseConnection['database']);
         $centralDatabase = Str::lower((string) $central->getDatabaseName());
-        $manualHost = Str::lower((string) config('tenancy.database.manual_connection.host'));
-        $manualPort = (int) config('tenancy.database.manual_connection.port');
+        $databaseHost = Str::lower($databaseConnection['host']);
+        $databasePort = $databaseConnection['port'];
 
-        if (Str::lower($databaseConnection['host']) !== $manualHost || $databaseConnection['port'] !== $manualPort) {
-            throw new TenantProvisioningException('El servidor y puerto deben coincidir con la conexión tenant manual configurada para esta aplicación.');
+        if (! config('tenancy.database.manual_connection.host_port_editable')) {
+            $manualHost = Str::lower((string) $central->getConfig('host'));
+            $manualPort = (int) $central->getConfig('port');
+
+            if ($databaseHost !== $manualHost || $databasePort !== $manualPort) {
+                throw new TenantProvisioningException('El servidor y puerto deben coincidir con los configurados para las bases tenant manuales.');
+            }
         }
 
         if ($databaseName === $centralDatabase || in_array($databaseName, ['mysql', 'information_schema', 'performance_schema', 'sys'], true)) {
@@ -125,7 +130,13 @@ class ProvisionOrganization
         $databaseAlreadyAssigned = Organization::query()
             ->where('id', '!=', $organization->getKey())
             ->get(['id', 'data'])
-            ->contains(fn (Organization $otherOrganization): bool => Str::lower((string) $otherOrganization->database()->getName()) === $databaseName);
+            ->contains(function (Organization $otherOrganization) use ($databaseName, $databaseHost, $databasePort): bool {
+                $otherConnection = $otherOrganization->database()->connection();
+
+                return Str::lower((string) $otherOrganization->database()->getName()) === $databaseName
+                    && Str::lower((string) ($otherConnection['host'] ?? '')) === $databaseHost
+                    && (int) ($otherConnection['port'] ?? 3306) === $databasePort;
+            });
 
         if ($databaseAlreadyAssigned) {
             throw new TenantProvisioningException('Esa base ya está asociada a otra organización. Selecciona una base exclusiva.');
