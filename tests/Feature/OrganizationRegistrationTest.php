@@ -63,6 +63,23 @@ test('a confirmed company request creates a verified owner account and waits for
         ->assertRedirect(route('organizations.register.pending'));
 });
 
+test('think os entry sends a company owner pending review to the existing notice', function () {
+    $owner = User::factory()->create();
+
+    Registration::query()->create([
+        'organization_name' => 'Nimbora Logística',
+        'owner_name' => $owner->name,
+        'email' => $owner->email,
+        'status' => 'pending_review',
+        'email_verified_at' => now(),
+        'user_id' => $owner->id,
+    ]);
+
+    $this->actingAs($owner)
+        ->get(route('think-os.entry'))
+        ->assertRedirect(route('organizations.register.pending'));
+});
+
 test('only a platform administrator can read the registration review queue', function () {
     $this->get(route('platform.organization-registrations.index'))->assertRedirect(route('login'));
 

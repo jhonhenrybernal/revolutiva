@@ -9,6 +9,7 @@ use App\Http\Controllers\Convocations\ConvocationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LaunchSubscriberController;
 use App\Http\Controllers\OrganizationRegistrationController;
+use App\Http\Controllers\ThinkOsEntryController;
 use App\Http\Controllers\Platform\OrganizationIndexController;
 use App\Http\Controllers\Platform\OrganizationRegistrationIndexController;
 use App\Http\Controllers\Platform\OrganizationRegistrationProvisionController;
@@ -18,6 +19,7 @@ use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
+Route::get('think-os', ThinkOsEntryController::class)->middleware('auth')->name('think-os.entry');
 
 Route::post('contacto', [ContactLeadController::class, 'store'])
     ->middleware('throttle:5,1')

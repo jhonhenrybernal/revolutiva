@@ -4,7 +4,7 @@ import { ArrowRight, ChevronRight, Menu, X } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import LandingButton from '@/components/landing/LandingButton.vue';
 import { navItems } from '@/data/landing';
-import { dashboard, login } from '@/routes';
+import { login } from '@/routes';
 import { create as registerOrganization } from '@/routes/organizations/register';
 
 const emit = defineEmits<{
@@ -15,10 +15,8 @@ const emit = defineEmits<{
 const page = usePage();
 const menuOpen = ref(false);
 
-// "Ingresar" lleva a THiNK OS; si ya hay sesión, va directo al panel del equipo.
-const dashboardUrl = computed(() =>
-    page.props.currentTeam ? dashboard(page.props.currentTeam.slug).url : '/',
-);
+// Centraliza el ingreso: panel, cuenta candidata o aviso de revisión de empresa.
+const dashboardUrl = computed(() => '/think-os');
 
 function openContact() {
     menuOpen.value = false;
