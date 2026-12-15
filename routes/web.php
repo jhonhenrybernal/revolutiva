@@ -9,12 +9,12 @@ use App\Http\Controllers\Convocations\ConvocationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LaunchSubscriberController;
 use App\Http\Controllers\OrganizationRegistrationController;
-use App\Http\Controllers\ThinkOsEntryController;
 use App\Http\Controllers\Platform\OrganizationIndexController;
 use App\Http\Controllers\Platform\OrganizationRegistrationIndexController;
 use App\Http\Controllers\Platform\OrganizationRegistrationProvisionController;
 use App\Http\Controllers\Platform\OrganizationStoreController;
 use App\Http\Controllers\Teams\TeamInvitationController;
+use App\Http\Controllers\ThinkOsEntryController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 
@@ -77,6 +77,7 @@ Route::prefix('{current_team}/formularios/plantillas')
         Route::post('/', 'store')->middleware('throttle:30,1')->name('store');
         Route::get('/{template}/editar', 'edit')->whereNumber('template')->name('edit');
         Route::put('/{template}', 'update')->whereNumber('template')->middleware('throttle:30,1')->name('update');
+        Route::post('/{template}/publicar', 'publish')->whereNumber('template')->middleware('throttle:20,1')->name('publish');
         Route::delete('/{template}', 'destroy')->whereNumber('template')->name('destroy');
     });
 
@@ -97,7 +98,8 @@ Route::prefix('{current_team}/convocatorias')
         Route::get('/', 'index')->name('index');
         Route::get('/nueva', 'create')->name('create');
         Route::post('/', 'store')->middleware('throttle:20,1')->name('store');
-        Route::get('/{convocation}', 'show')->whereNumber('convocation')->name('show');
+        Route::post('/{convocation}/publicar', 'publish')->whereNumber('convocation')->middleware('throttle:20,1')->name('publish');
+        Route::get('/{convocation}/detalle', 'show')->whereNumber('convocation')->name('show');
     });
 
 Route::get('{team}/convocatorias/{slug}', [ConvocationController::class, 'public'])

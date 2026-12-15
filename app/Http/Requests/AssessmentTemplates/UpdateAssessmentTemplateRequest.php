@@ -31,7 +31,7 @@ class UpdateAssessmentTemplateRequest extends FormRequest
             'formData.*.label' => ['required', 'string', 'max:500'],
             'formData.*.name' => ['nullable', 'string', 'alpha_dash', 'max:100'],
             'formData.*.required' => ['sometimes', 'boolean'],
-            'formData.*.subtype' => ['sometimes', 'string', Rule::in(['text', 'email', 'tel', 'url'])],
+            'formData.*.subtype' => ['sometimes', 'string', 'max:32'],
             'formData.*.placeholder' => ['sometimes', 'string', 'max:255'],
             'formData.*.description' => ['sometimes', 'string', 'max:500'],
             'formData.*.values' => ['sometimes', 'array', 'max:30'],
@@ -56,6 +56,17 @@ class UpdateAssessmentTemplateRequest extends FormRequest
 
             foreach ($this->input('formData', []) as $index => $field) {
                 $type = $field['type'];
+
+                $allowedSubtypes = match ($type) {
+                    'header' => ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+                    'paragraph' => ['p'],
+                    'text' => ['text', 'email', 'tel', 'url'],
+                    default => [],
+                };
+
+                if (isset($field['subtype']) && ! in_array($field['subtype'], $allowedSubtypes, true)) {
+                    $validator->errors()->add("formData.{$index}.subtype", 'El subtipo no corresponde al tipo de campo.');
+                }
 
                 if (in_array($type, $answerTypes, true) && blank($field['name'] ?? null)) {
                     $validator->errors()->add("formData.{$index}.name", 'Cada pregunta debe tener un nombre interno.');

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Stancl\Tenancy\Database\Concerns\TenantConnection;
 
-#[Fillable(['name', 'form_data', 'source_template_key', 'source_template_id', 'source_template_name', 'created_by'])]
+#[Fillable(['name', 'form_data', 'source_template_key', 'source_template_id', 'source_template_name', 'created_by', 'status'])]
 class AssessmentTemplate extends Model
 {
     use TenantConnection;

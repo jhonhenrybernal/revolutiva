@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { Head, Link, usePage } from '@inertiajs/vue3';
-import { Copy, FilePlus2, Pencil, Plus } from '@lucide/vue';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { Copy, FilePlus2, Pencil, Plus, Upload } from '@lucide/vue';
+import { ref } from 'vue';
 import Heading from '@/components/Heading.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { create, edit } from '@/routes/assessment-templates';
+import { create, edit, publish as publishTemplate } from '@/routes/assessment-templates';
 
 type SavedTemplate = {
     id: number;
@@ -13,6 +14,7 @@ type SavedTemplate = {
     sourceName: string | null;
     fieldCount: number;
     updatedAt: string | null;
+    status: 'draft' | 'published';
 };
 
 type BaseTemplate = {
@@ -30,6 +32,14 @@ const props = defineProps<{
 
 const page = usePage();
 const teamSlug = () => page.props.currentTeam?.slug ?? '';
+const publishForm = useForm<{ publication: string }>({ publication: '' });
+const publishingTemplateId = ref<number | null>(null);
+function publish(templateId: number) {
+    publishingTemplateId.value = templateId;
+    publishForm.post(publishTemplate({ current_team: teamSlug(), template: templateId }).url, {
+        onSuccess: () => { publishingTemplateId.value = null; },
+    });
+}
 
 const reviewStatusLabels: Record<string, string> = {
     pendiente_revision_de_seleccion_y_del_cargo: 'Pendiente de revisión de selección',
@@ -71,7 +81,7 @@ const reviewStatusLabel = (status: string) =>
                     Mis plantillas
                 </h2>
                 <p class="max-w-3xl text-sm leading-6 text-muted-foreground">
-                    Cada plantilla pertenece a esta organización. Las copias se pueden editar sin cambiar su origen.
+                    Cada plantilla pertenece a esta organización. Publícala cuando esté lista para seleccionarla en nuevas convocatorias.
                 </p>
             </div>
 
@@ -85,7 +95,9 @@ const reviewStatusLabel = (status: string) =>
                         <CardTitle class="min-w-0 text-base leading-6">
                             {{ template.name }}
                         </CardTitle>
-                        <Badge class="shrink-0" variant="secondary">Borrador</Badge>
+                        <Badge class="shrink-0" :variant="template.status === 'published' ? 'default' : 'secondary'">
+                            {{ template.status === 'published' ? 'Publicada' : 'Borrador' }}
+                        </Badge>
                     </CardHeader>
                     <CardContent class="flex flex-1 flex-col gap-5">
                         <p class="text-sm text-muted-foreground">
@@ -96,12 +108,19 @@ const reviewStatusLabel = (status: string) =>
                             <span class="text-xs text-muted-foreground">
                                 Actualizada {{ template.updatedAt ?? '—' }}
                             </span>
+                            <div class="flex items-center gap-2">
+                            <Button v-if="template.status === 'draft'" size="sm" :disabled="publishForm.processing || template.fieldCount === 0" @click="publish(template.id)">
+                                <Upload /> Publicar
+                            </Button>
                             <Button variant="outline" size="sm" as-child>
                                 <Link :href="edit({ current_team: teamSlug(), template: template.id })">
                                     <Pencil /> Editar
                                 </Link>
                             </Button>
+                            </div>
                         </div>
+                        <p v-if="template.status === 'draft' && template.fieldCount === 0" class="text-xs text-muted-foreground">Agrega preguntas antes de publicar.</p>
+                        <p v-if="publishingTemplateId === template.id && publishForm.errors.publication" class="text-sm text-destructive">{{ publishForm.errors.publication }}</p>
                     </CardContent>
                 </Card>
             </div>
@@ -171,7 +190,7 @@ const reviewStatusLabel = (status: string) =>
         </section>
 
         <p class="rounded-xl border bg-muted/30 px-4 py-3 text-sm leading-6 text-muted-foreground">
-            En esta etapa se crean y editan plantillas. La publicación, asignación a vacantes y respuesta del candidato se incorporarán en el flujo de evaluación.
+            Una plantilla publicada queda disponible para convocatorias nuevas. Cada convocatoria guarda una copia de las preguntas; editar después la plantilla no modifica convocatorias existentes.
         </p>
     </div>
 </template>

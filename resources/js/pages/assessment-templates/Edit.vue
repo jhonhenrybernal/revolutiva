@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { index, update } from '@/routes/assessment-templates';
 
 type FormField = { type: string; label: string; name?: string; required?: boolean; subtype?: string; values?: Array<{ label: string; value: string; selected?: boolean }> };
-const props = defineProps<{ template: { id: number; name: string; sourceName: string | null; formData: FormField[] } }>();
+const props = defineProps<{ template: { id: number; name: string; sourceName: string | null; formData: FormField[]; status: 'draft' | 'published' } }>();
 const page = usePage();
 const teamSlug = page.props.currentTeam?.slug ?? '';
 const editor = ref<HTMLElement | null>(null);
@@ -138,11 +138,16 @@ onBeforeUnmount(() => {
         </CardContent></Card>
         <div v-if="loading" class="rounded-lg border p-8 text-center text-sm text-muted-foreground">Cargando el constructor…</div>
         <div v-if="loadError" role="alert" class="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">{{ loadError }}</div>
-        <InputError :message="form.errors.formData" />
+        <div v-if="Object.entries(form.errors).some(([field]) => field !== 'name')" role="alert" class="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
+            <p class="font-medium">No se pudo guardar la plantilla. Revisa estos campos:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+                <li v-for="[field, message] in Object.entries(form.errors).filter(([field]) => field !== 'name')" :key="field">{{ message }}</li>
+            </ul>
+        </div>
         <div v-show="!loading && !loadError" class="grid gap-6" :class="previewOpen ? 'xl:grid-cols-2' : ''">
             <Card><CardContent class="pt-6"><div id="assessment-form-builder" ref="editor" /></CardContent></Card>
             <Card v-if="previewOpen"><CardContent class="pt-6"><div id="assessment-form-preview" ref="preview" /></CardContent></Card>
         </div>
-        <p class="text-sm text-muted-foreground">Los tipos disponibles incluyen respuesta corta y larga, número, fecha, selección única, casillas de selección múltiple y lista desplegable. Esta plantilla todavía no está publicada ni asignada a candidatos.</p>
+        <p class="text-sm text-muted-foreground">Los tipos disponibles incluyen respuesta corta y larga, número, fecha, selección única, casillas de selección múltiple y lista desplegable. Estado: {{ template.status === 'published' ? 'publicada y disponible para nuevas convocatorias' : 'borrador; publícala desde el listado cuando esté lista' }}. Cada convocatoria conserva su propia copia de la evaluación.</p>
     </div>
 </template>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { home } from '@/routes';
 
 defineProps<{
@@ -20,13 +19,16 @@ defineProps<{
                         :href="home()"
                         class="flex flex-col items-center gap-2 font-medium"
                     >
-                        <div
-                            class="mb-1 flex h-9 w-9 items-center justify-center rounded-md"
-                        >
-                            <AppLogoIcon
-                                class="size-9 fill-current text-[var(--foreground)] dark:text-white"
-                            />
-                        </div>
+                        <img
+                            src="/images/brand/logo-revolutiva-fondo-claro.png"
+                            alt="Revolutiva"
+                            class="mb-1 h-auto w-44 dark:hidden"
+                        />
+                        <img
+                            src="/images/brand/logo-revolutiva-fondo-oscuro.png"
+                            alt="Revolutiva"
+                            class="mb-1 hidden h-auto w-44 dark:block"
+                        />
                         <span class="sr-only">{{ title }}</span>
                     </Link>
                     <div class="space-y-2 text-center">

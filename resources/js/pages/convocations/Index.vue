@@ -1,12 +1,35 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { Eye, Plus, Copy } from '@lucide/vue';
+import { toast } from 'vue-sonner';
 import { create as createConvocation, show as showConvocation } from '@/routes/convocations';
 
 defineProps<{ team: string; convocations: Array<{id:number;title:string;status:string;closesAt:string|null;applicationCount:number;publicUrl:string}> }>();
 
 async function copyUrl(url: string) {
-    await navigator.clipboard.writeText(url);
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(url);
+        } else {
+            const input = document.createElement('textarea');
+            input.value = url;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.append(input);
+            input.select();
+            const copied = document.execCommand('copy');
+            input.remove();
+
+            if (!copied) {
+                throw new Error('El navegador no permitió copiar el enlace.');
+            }
+        }
+
+        toast.success('Enlace copiado al portapapeles.');
+    } catch {
+        toast.error('No se pudo copiar el enlace. Revisa los permisos del navegador e inténtalo de nuevo.');
+    }
 }
 </script>
 

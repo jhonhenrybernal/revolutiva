@@ -27,6 +27,7 @@ class OrganizationRegistrationLink extends Notification
             ->line("Recibimos la solicitud para {$this->registrationRequest->organization_name}.")
             ->line('Confirma tu correo y define la contraseña de la cuenta administradora para enviar la solicitud a revisión.')
             ->action('Completar registro', $this->url)
-            ->line('Después de completar este paso, el equipo de Revolutiva revisará la solicitud y preparará manualmente la organización.');
+            ->line('Después de completar este paso, el equipo de Revolutiva revisará la solicitud y preparará manualmente la organización.')
+            ->salutation('Equipo Revolutiva');
     }
 }

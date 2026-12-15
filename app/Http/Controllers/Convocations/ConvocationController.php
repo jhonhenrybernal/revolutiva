@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Convocations;
 
 use App\Actions\AssessmentTemplates\TemplateCatalog;
+use App\Enums\TeamRole;
 use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\AssessmentAssignment;
@@ -43,7 +44,7 @@ class ConvocationController extends Controller
         return $this->organizationFor($current_team)->run(fn (): Response => Inertia::render('convocations/Create', [
             'team' => $current_team->slug,
             'templates' => collect($catalog->all())->map(fn (array $item): array => ['value' => 'base:'.$item['id'], 'label' => 'Base: '.$item['name']])
-                ->concat(AssessmentTemplate::query()->orderBy('name')->get()->map(fn (AssessmentTemplate $item): array => ['value' => 'saved:'.$item->id, 'label' => 'Organización: '.$item->name]))->values(),
+                ->concat(AssessmentTemplate::query()->where('status', 'published')->orderBy('name')->get()->map(fn (AssessmentTemplate $item): array => ['value' => 'saved:'.$item->id, 'label' => 'Organización: '.$item->name]))->values(),
         ]));
     }
 
@@ -72,7 +73,7 @@ class ConvocationController extends Controller
                         $template = $catalog->find(substr($source, 5));
                         $payload = ['name' => $template['name'], 'form_data' => $template['formData'], 'source_template_key' => $template['id'], 'source_template_name' => $template['name']];
                     } elseif (preg_match('/^saved:(\d+)$/', $source, $matches)) {
-                        $template = AssessmentTemplate::query()->findOrFail((int) $matches[1]);
+                        $template = AssessmentTemplate::query()->where('status', 'published')->findOrFail((int) $matches[1]);
                         $payload = ['name' => $template->name, 'form_data' => $template->form_data, 'source_template_id' => $template->id, 'source_template_name' => $template->name];
                     } else {
                         throw ValidationException::withMessages(['templates' => 'Una plantilla seleccionada no es válida.']);
@@ -109,6 +110,31 @@ class ConvocationController extends Controller
         });
     }
 
+    public function publish(Request $request, Team $current_team, int $convocation): RedirectResponse
+    {
+        abort_unless($request->user()?->teamRole($current_team)?->isAtLeast(TeamRole::Admin), 403);
+        $organization = $this->organizationFor($current_team);
+
+        $organization->run(function () use ($convocation): void {
+            $item = Convocation::query()->withCount('assessments')->findOrFail($convocation);
+            if ($item->status === 'open') {
+                throw ValidationException::withMessages(['publication' => 'La convocatoria ya está publicada.']);
+            }
+            if ($item->assessments_count === 0) {
+                throw ValidationException::withMessages(['publication' => 'Asigna al menos una evaluación antes de publicar la convocatoria.']);
+            }
+            if ($item->closes_at?->isBefore(now()->startOfDay())) {
+                throw ValidationException::withMessages(['publication' => 'La fecha de cierre ya pasó. Actualiza la convocatoria antes de publicarla.']);
+            }
+
+            $item->update(['status' => 'open', 'opens_at' => now()]);
+        });
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Convocatoria publicada. El enlace público ya está activo.']);
+
+        return to_route('convocations.show', [$current_team, $convocation]);
+    }
+
     public function public(Team $team, string $slug): Response
     {
         $organization = $this->organizationFor($team);
@@ -116,7 +142,7 @@ class ConvocationController extends Controller
 
         return $organization->run(function () use ($organization, $team, $slug): Response {
             $item = Convocation::query()->where('public_slug', $slug)->where('status', 'open')->firstOrFail();
-            abort_if($item->closes_at?->isPast(), 404);
+            abort_if($item->closes_at?->isBefore(now()->startOfDay()), 404);
 
             return Inertia::render('convocations/Public', [
                 'team' => $team->slug, 'title' => $item->title, 'description' => $item->description,

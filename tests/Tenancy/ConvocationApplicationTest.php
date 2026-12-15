@@ -1,10 +1,12 @@
 <?php
 
+use App\Actions\AssessmentTemplates\TemplateCatalog;
 use App\Actions\Organizations\ProvisionOrganization;
 use App\Enums\TeamRole;
 use App\Models\Application;
 use App\Models\AssessmentAssignment;
 use App\Models\AssessmentAttempt;
+use App\Models\AssessmentTemplate;
 use App\Models\Candidate;
 use App\Models\Convocation;
 use App\Models\Organization;
@@ -41,6 +43,28 @@ function convocationOrganizationFixture(): array
 
     return [$owner, $team, $organization];
 }
+
+test('an organization can open convocation details without colliding with public URLs', function (): void {
+    [$owner, $team, $organization] = convocationOrganizationFixture();
+    $convocation = $organization->run(fn (): Convocation => Convocation::query()->create([
+        'title' => 'Convocatoria visible',
+        'public_slug' => 'convocatoria-visible-test',
+        'description' => 'Detalle para probar la vista interna.',
+        'status' => 'open',
+        'created_by' => $owner->id,
+    ]));
+
+    $this->actingAs($owner)
+        ->get(route('convocations.show', ['current_team' => $team, 'convocation' => $convocation->id]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('convocations/Show')
+            ->where('convocation.title', 'Convocatoria visible')
+            ->where('convocation.description', 'Detalle para probar la vista interna.'));
+
+    expect(route('convocations.public', ['team' => $team, 'slug' => $convocation->public_slug]))
+        ->toContain('/'.$team->slug.'/convocatorias/'.$convocation->public_slug);
+});
 
 test('a candidate can apply and save and submit an assigned assessment', function (): void {
     [$owner, $team, $organization] = convocationOrganizationFixture();
@@ -137,4 +161,103 @@ test('candidate cannot access another candidate application assessment', functio
     $this->actingAs($otherAccount)
         ->get(route('convocations.assessment.show', ['team' => $team, 'application' => $application[0], 'assignment' => $application[1]]))
         ->assertNotFound();
+});
+
+test('organization templates must be published before a convocation can use them', function (): void {
+    [$owner, $team, $organization] = convocationOrganizationFixture();
+    $template = $organization->run(fn (): AssessmentTemplate => AssessmentTemplate::query()->create([
+        'name' => 'Plantilla de razonamiento',
+        'form_data' => [['type' => 'text', 'name' => 'respuesta', 'label' => 'Respuesta', 'required' => true]],
+        'created_by' => $owner->id,
+    ]));
+
+    $this->actingAs($owner)
+        ->get(route('convocations.create', ['current_team' => $team]))
+        ->assertInertia(fn (Assert $page) => $page->component('convocations/Create')->has('templates', app(TemplateCatalog::class)->all()->count()));
+
+    $this->actingAs($owner)
+        ->post(route('assessment-templates.publish', ['current_team' => $team, 'template' => $template->id]))
+        ->assertRedirect(route('assessment-templates.index', ['current_team' => $team]));
+
+    expect($organization->run(fn (): string => AssessmentTemplate::query()->findOrFail($template->id)->status))->toBe('published');
+
+    $this->actingAs($owner)
+        ->get(route('convocations.create', ['current_team' => $team]))
+        ->assertInertia(fn (Assert $page) => $page->component('convocations/Create')->has('templates', app(TemplateCatalog::class)->all()->count() + 1)->where('templates.'.app(TemplateCatalog::class)->all()->count().'.value', 'saved:'.$template->id));
+});
+
+test('a template edit saves its new name and form data', function (): void {
+    [$owner, $team, $organization] = convocationOrganizationFixture();
+    $source = app(TemplateCatalog::class)->find('estilos_comportamiento_laboral');
+    $template = $organization->run(fn (): AssessmentTemplate => AssessmentTemplate::query()->create([
+        'name' => 'Plantilla original',
+        'form_data' => $source['formData'],
+        'created_by' => $owner->id,
+    ]));
+    $updatedForm = [
+        ['type' => 'header', 'subtype' => 'h2', 'label' => 'Título del formulario'],
+        ['type' => 'paragraph', 'subtype' => 'p', 'label' => 'Instrucciones para responder'],
+        [
+            'type' => 'text',
+            'subtype' => 'email',
+            'name' => 'respuesta_actualizada',
+            'label' => 'Pregunta actualizada',
+            'required' => true,
+        ],
+    ];
+
+    $this->actingAs($owner)
+        ->put(route('assessment-templates.update', ['current_team' => $team, 'template' => $template->id]), [
+            'name' => 'Plantilla guardada desde edición',
+            'formData' => $updatedForm,
+        ])
+        ->assertRedirect(route('assessment-templates.edit', ['current_team' => $team, 'template' => $template->id]))
+        ->assertSessionHasNoErrors();
+
+    $saved = $organization->run(fn (): AssessmentTemplate => AssessmentTemplate::query()->findOrFail($template->id));
+    expect($saved->name)->toBe('Plantilla guardada desde edición')
+        ->and($saved->form_data[0]['subtype'])->toBe('h2')
+        ->and($saved->form_data[1]['subtype'])->toBe('p')
+        ->and($saved->form_data[2]['label'])->toBe('Pregunta actualizada')
+        ->and($saved->form_data[2]['subtype'])->toBe('email')
+        ->and($saved->form_data[2]['name'])->toBe('respuesta_actualizada');
+});
+
+test('a draft convocation becomes publicly accessible after explicit publication', function (): void {
+    [$owner, $team, $organization] = convocationOrganizationFixture();
+    $convocation = $organization->run(function () use ($owner): Convocation {
+        $item = Convocation::query()->create([
+            'title' => 'Analista de selección',
+            'public_slug' => 'analista-seleccion-publicacion',
+            'description' => 'Convocatoria de prueba.',
+            'status' => 'draft',
+            'created_by' => $owner->id,
+        ]);
+
+        return $item;
+    });
+
+    $this->get(route('convocations.public', ['team' => $team, 'slug' => $convocation->public_slug]))
+        ->assertNotFound();
+
+    $this->actingAs($owner)
+        ->post(route('convocations.publish', ['current_team' => $team, 'convocation' => $convocation->id]))
+        ->assertSessionHasErrors('publication');
+
+    expect($organization->run(fn (): string => Convocation::query()->findOrFail($convocation->id)->status))->toBe('draft');
+
+    $organization->run(fn () => Convocation::query()->findOrFail($convocation->id)->assessments()->create([
+        'name' => 'Evaluación inicial',
+        'form_data' => [['type' => 'text']],
+        'position' => 1,
+    ]));
+
+    $this->actingAs($owner)
+        ->post(route('convocations.publish', ['current_team' => $team, 'convocation' => $convocation->id]))
+        ->assertRedirect(route('convocations.show', ['current_team' => $team, 'convocation' => $convocation->id]));
+
+    expect($organization->run(fn (): string => Convocation::query()->findOrFail($convocation->id)->status))->toBe('open');
+
+    $this->get(route('convocations.public', ['team' => $team, 'slug' => $convocation->public_slug]))
+        ->assertInertia(fn (Assert $page) => $page->component('convocations/Public')->where('title', 'Analista de selección'));
 });

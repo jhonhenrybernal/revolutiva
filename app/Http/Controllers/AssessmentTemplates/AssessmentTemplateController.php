@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\AssessmentTemplates;
 
 use App\Actions\AssessmentTemplates\TemplateCatalog;
+use App\Enums\TeamRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AssessmentTemplates\StoreAssessmentTemplateRequest;
 use App\Http\Requests\AssessmentTemplates\UpdateAssessmentTemplateRequest;
@@ -31,6 +32,7 @@ class AssessmentTemplateController extends Controller
                     'name' => $template->name,
                     'sourceName' => $template->source_template_name,
                     'fieldCount' => count($template->form_data),
+                    'status' => $template->status,
                     'updatedAt' => $template->updated_at?->format('d/m/Y H:i'),
                 ])
                 ->values();
@@ -140,6 +142,7 @@ class AssessmentTemplateController extends Controller
                     'name' => $assessmentTemplate->name,
                     'sourceName' => $assessmentTemplate->source_template_name,
                     'formData' => $assessmentTemplate->form_data,
+                    'status' => $assessmentTemplate->status,
                 ],
             ]);
         });
@@ -175,11 +178,33 @@ class AssessmentTemplateController extends Controller
 
     public function destroy(Request $request, Team $current_team, int $template): RedirectResponse
     {
-        abort_unless($request->user()?->teamRole($current_team)?->isAtLeast(\App\Enums\TeamRole::Admin), 403);
+        abort_unless($request->user()?->teamRole($current_team)?->isAtLeast(TeamRole::Admin), 403);
         $organization = $this->organizationFor($current_team);
         $organization->run(fn () => AssessmentTemplate::query()->findOrFail($template)->delete());
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Plantilla eliminada.']);
+
+        return to_route('assessment-templates.index', $current_team);
+    }
+
+    public function publish(Request $request, Team $current_team, int $template): RedirectResponse
+    {
+        abort_unless($request->user()?->teamRole($current_team)?->isAtLeast(TeamRole::Admin), 403);
+        $organization = $this->organizationFor($current_team);
+
+        $organization->run(function () use ($template): void {
+            $assessmentTemplate = AssessmentTemplate::query()->findOrFail($template);
+            if ($assessmentTemplate->status === 'published') {
+                throw ValidationException::withMessages(['publication' => 'La plantilla ya está publicada.']);
+            }
+            if (count($assessmentTemplate->form_data) === 0) {
+                throw ValidationException::withMessages(['publication' => 'Agrega al menos una pregunta antes de publicar la plantilla.']);
+            }
+
+            $assessmentTemplate->update(['status' => 'published']);
+        });
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Plantilla publicada y disponible para nuevas convocatorias.']);
 
         return to_route('assessment-templates.index', $current_team);
     }
@@ -193,7 +218,7 @@ class AssessmentTemplateController extends Controller
     }
 
     /** @param array<int, array<string, mixed>> $formData
-     *  @return array<int, array<string, mixed>>
+     * @return array<int, array<string, mixed>>
      */
     private function normalizeFormData(array $formData): array
     {
